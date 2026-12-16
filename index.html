@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5132" />
   <title>تيسير مصطلح الحديث — مکمل انٹرایکٹو آڈیو کتاب</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
@@ -113,7 +116,7 @@
       flex-wrap: wrap;
     }
 
-    .theme-btn {
+    .theme-btn, .tool-pill-btn {
       background: var(--surface-alt);
       color: var(--text);
       border: 1px solid var(--border);
@@ -126,7 +129,8 @@
     }
 
     .theme-btn:hover,
-    .theme-btn.active {
+    .theme-btn.active,
+    .tool-pill-btn:hover {
       border-color: var(--gold);
       background: var(--accent-soft);
       color: var(--accent);
@@ -139,14 +143,13 @@
       padding: 1.75rem 1.15rem 3.75rem;
     }
 
-    /* Classical Manuscript Hero */
     .hero-frame {
       background: var(--surface);
       border: 2px solid var(--gold);
       border-radius: 22px;
       padding: 0.55rem;
       box-shadow: var(--shadow);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .hero-inner {
@@ -174,7 +177,6 @@
     .corner-br { bottom: 10px; right: 10px; transform: scaleY(-1); }
     .corner-bl { bottom: 10px; left: 10px; transform: scale(-1, -1); }
 
-    /* 3D Classical Book Cover */
     .book-mockup-wrap {
       display: flex;
       justify-content: center;
@@ -219,48 +221,13 @@
       background: radial-gradient(circle at center, rgba(229, 193, 88, 0.08), transparent 70%);
     }
 
-    .mockup-bismillah {
-      font-family: var(--font-ar);
-      font-size: 0.95rem;
-      color: #f3d778;
-      letter-spacing: 0.02em;
-    }
+    .mockup-bismillah { font-family: var(--font-ar); font-size: 0.95rem; color: #f3d778; }
+    .mockup-title { font-family: var(--font-ar); font-size: 1.85rem; line-height: 1.35; font-weight: 700; color: #fffbeb; margin: 0.65rem 0 0.35rem; }
+    .mockup-divider { height: 1px; width: 65%; margin: 0.35rem auto; background: linear-gradient(90deg, transparent, #e5c158, transparent); }
+    .mockup-author { font-family: var(--font-ar); font-size: 1.05rem; color: #fde68a; margin: 0.25rem 0; }
+    .mockup-footer { font-size: 0.76rem; color: rgba(253, 246, 227, 0.8); border-top: 1px dashed rgba(229, 193, 88, 0.45); padding-top: 0.5rem; }
 
-    .mockup-title {
-      font-family: var(--font-ar);
-      font-size: 1.85rem;
-      line-height: 1.35;
-      font-weight: 700;
-      color: #fffbeb;
-      margin: 0.65rem 0 0.35rem;
-    }
-
-    .mockup-divider {
-      height: 1px;
-      width: 65%;
-      margin: 0.35rem auto;
-      background: linear-gradient(90deg, transparent, #e5c158, transparent);
-    }
-
-    .mockup-author {
-      font-family: var(--font-ar);
-      font-size: 1.05rem;
-      color: #fde68a;
-      margin: 0.25rem 0;
-    }
-
-    .mockup-footer {
-      font-size: 0.76rem;
-      color: rgba(253, 246, 227, 0.8);
-      border-top: 1px dashed rgba(229, 193, 88, 0.45);
-      padding-top: 0.5rem;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
+    .hero-content { position: relative; z-index: 2; }
     .hero-kicker {
       display: inline-flex;
       align-items: center;
@@ -274,50 +241,14 @@
       font-weight: 700;
       margin-bottom: 0.7rem;
     }
+    .hero-content h1 { font-family: var(--font-ar); font-size: clamp(2.1rem, 4.5vw, 3.1rem); line-height: 1.28; margin: 0 0 0.35rem; }
+    .hero-author { font-family: var(--font-ar); font-size: 1.45rem; font-weight: 700; color: var(--accent); margin: 0 0 0.2rem; }
+    .hero-subtitle { color: var(--text-muted); font-size: 0.96rem; margin: 0 0 1.15rem; }
 
-    .hero-content h1 {
-      font-family: var(--font-ar);
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      line-height: 1.28;
-      margin: 0 0 0.35rem;
-    }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.25rem; }
+    .stat-pill { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.85rem; font-weight: 600; }
 
-    .hero-author {
-      font-family: var(--font-ar);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 0 0 0.2rem;
-    }
-
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      margin: 0 0 1.15rem;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .stat-pill {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.3rem 0.85rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
 
     .cta-primary {
       display: inline-flex;
@@ -327,13 +258,13 @@
       color: #ffffff;
       border: 1px solid var(--gold);
       text-decoration: none;
-      padding: 0.68rem 1.45rem;
+      padding: 0.66rem 1.4rem;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      cursor: pointer;
       transition: background 0.15s ease, transform 0.15s ease;
     }
-
     [data-theme="dark"] .cta-primary { color: #0b1310; }
     .cta-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
@@ -345,22 +276,89 @@
       color: var(--text);
       border: 1px solid var(--border);
       text-decoration: none;
-      padding: 0.68rem 1.25rem;
+      padding: 0.66rem 1.15rem;
       border-radius: 11px;
       font-weight: 600;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: var(--font-ui);
       transition: border-color 0.15s ease;
     }
     .cta-secondary:hover { border-color: var(--gold); color: var(--accent); }
 
-    /* Resume Last Reading Banner */
+    /* Study Hub & Progress Dashboard */
+    .study-dashboard {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dash-card h3 { margin: 0; font-size: 1.05rem; color: var(--accent); }
+    .progress-track {
+      height: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.3s ease;
+    }
+    .dash-meta-row { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.5rem; }
+
+    .study-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+    .study-tool-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.5rem;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .study-tool-btn:hover {
+      border-color: var(--gold);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .study-tool-btn span.ico { font-size: 1.25rem; }
+
+    /* Resume Banner */
     .resume-banner {
       display: none;
       background: var(--surface);
       border: 1.5px solid var(--gold);
       border-radius: 16px;
       padding: 1rem 1.25rem;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.5rem;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
@@ -373,7 +371,7 @@
     .resume-title { font-family: var(--font-ar); font-size: 1.2rem; font-weight: 700; }
     .resume-meta { font-size: 0.86rem; color: var(--text-muted); }
 
-    /* Global Search & Quick Topics Panel */
+    /* Search Panel */
     .search-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -385,30 +383,34 @@
 
     .search-panel-header {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
       margin-bottom: 0.75rem;
     }
+    .search-panel-header h2 { margin: 0; font-size: 1.2rem; font-weight: 700; }
 
-    .search-panel-header h2 {
-      margin: 0;
-      font-size: 1.2rem;
+    .search-mode-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .search-tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.25rem 0.8rem;
+      font-family: var(--font-ui);
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .search-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--gold);
       font-weight: 700;
     }
+    [data-theme="dark"] .search-tab-btn.active { color: #0b1310; }
 
-    .search-panel-header span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .global-search-bar {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-    }
-
+    .global-search-bar { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
     .global-search-bar input {
       flex: 1;
       min-width: 0;
@@ -420,14 +422,8 @@
       font-family: var(--font-ui);
       font-size: 0.98rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-
-    .global-search-bar input:focus {
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
+    .global-search-bar input:focus { border-color: var(--accent); background: var(--surface); }
     .clear-search-btn {
       background: var(--surface-alt);
       color: var(--text);
@@ -438,22 +434,9 @@
       font-family: var(--font-ui);
       font-weight: 600;
     }
-    .clear-search-btn:hover { border-color: var(--gold); }
 
-    .quick-topics-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-    }
-
-    .quick-label {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-inline-end: 0.25rem;
-    }
-
+    .quick-topics-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .quick-label { font-size: 0.83rem; color: var(--text-muted); font-weight: 600; margin-inline-end: 0.25rem; }
     .topic-chip {
       font-family: var(--font-ar);
       font-size: 0.95rem;
@@ -463,67 +446,39 @@
       text-decoration: none;
       padding: 0.18rem 0.68rem;
       border-radius: 999px;
-      transition: all 0.15s ease;
     }
-    .topic-chip:hover {
-      border-color: var(--gold);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .topic-chip:hover { border-color: var(--gold); background: var(--accent-soft); color: var(--accent); }
 
-    .global-search-results {
-      margin-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.75rem;
-      display: none;
-    }
+    .global-search-results { margin-top: 0.9rem; border-top: 1px solid var(--border); padding-top: 0.75rem; display: none; }
     .global-search-results.open { display: block; }
-
     .search-results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 0.55rem;
-      max-height: 290px;
+      max-height: 330px;
       overflow-y: auto;
     }
-
     .search-hit {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
+      flex-direction: column;
+      gap: 0.25rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.55rem 0.75rem;
+      padding: 0.6rem 0.8rem;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.15s ease;
     }
-    .search-hit:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .search-hit:hover { border-color: var(--accent); background: var(--accent-soft); }
     .search-hit-title { font-family: var(--font-ar); font-size: 1.05rem; font-weight: 700; }
-    .search-hit-meta { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+    .search-hit-meta { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
 
-    /* Parts Section */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      flex-wrap: wrap;
-    }
+    /* Parts Grid */
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; flex-wrap: wrap; }
     .section-header h2 { margin: 0; font-size: 1.45rem; font-weight: 700; }
     .section-header p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 
-    .parts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 1.25rem;
-    }
+    .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; }
 
     .part-card {
       background: var(--surface);
@@ -537,175 +492,69 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .part-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      border-top-color: var(--gold);
-      box-shadow: var(--shadow);
-    }
+    .part-card:hover { transform: translateY(-2px); border-color: var(--accent); border-top-color: var(--gold); box-shadow: var(--shadow); }
 
-    .part-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.55rem;
-    }
-
+    .part-badge-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; }
     .part-medallion {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fef3c7;
-      border: 2px solid var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-ar);
-      font-size: 1.35rem;
-      font-weight: 700;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fef3c7; border: 2px solid var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-ar); font-size: 1.35rem; font-weight: 700; flex-shrink: 0;
     }
     [data-theme="dark"] .part-medallion { color: #0b1310; }
-
-    .part-badge-labels {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .part-number-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0.18rem 0.65rem;
-      border-radius: 8px;
-    }
-
-    .part-pages-badge {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    .part-title {
-      margin: 0 0 0.3rem;
-      font-family: var(--font-ar);
-      font-size: 1.48rem;
-      line-height: 1.42;
-    }
+    .part-badge-labels { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; flex: 1; }
+    .part-number-badge { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.82rem; padding: 0.18rem 0.65rem; border-radius: 8px; }
+    .part-pages-badge { font-size: 0.8rem; color: var(--text-muted); background: var(--surface-alt); border: 1px solid var(--border); padding: 0.15rem 0.6rem; border-radius: 999px; }
+    .part-title { margin: 0 0 0.3rem; font-family: var(--font-ar); font-size: 1.48rem; line-height: 1.42; }
     .part-title a { color: var(--text); text-decoration: none; }
     .part-title a:hover { color: var(--accent); }
+    .part-preview { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+    .part-meta-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .meta-chip { font-size: 0.8rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.2rem 0.55rem; color: var(--text-muted); }
+    .part-progress-chip { background: var(--accent-soft); color: var(--accent); border-color: var(--gold); font-weight: 700; }
 
-    .part-preview {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .part-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .meta-chip {
-      font-size: 0.8rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.2rem 0.55rem;
-      color: var(--text-muted);
-    }
-
-    .part-chapters-details {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.86rem;
-    }
-    .part-chapters-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text);
-      list-style-position: inside;
-    }
-
-    .part-chapters-list {
-      list-style: none;
-      margin: 0.55rem 0 0.15rem;
-      padding: 0.45rem 0 0;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      max-height: 230px;
-      overflow-y: auto;
-    }
-
-    .ch-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--text);
-      padding: 0.25rem 0.45rem;
-      border-radius: 7px;
-      transition: background 0.12s ease;
-    }
-    .ch-link:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .part-chapters-details { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.8rem; font-size: 0.86rem; }
+    .part-chapters-details summary { cursor: pointer; font-weight: 600; color: var(--text); list-style-position: inside; }
+    .part-chapters-list { list-style: none; margin: 0.55rem 0 0.15rem; padding: 0.45rem 0 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem; max-height: 230px; overflow-y: auto; }
+    .ch-link { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; text-decoration: none; color: var(--text); padding: 0.25rem 0.45rem; border-radius: 7px; }
+    .ch-link:hover { background: var(--accent-soft); color: var(--accent); }
     .ch-title { font-family: var(--font-ar); font-size: 1rem; }
     .ch-page { color: var(--text-muted); font-size: 0.78rem; white-space: nowrap; }
 
     .part-card-actions { margin-top: auto; padding-top: 0.25rem; }
-
     .read-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--accent);
-      color: #ffffff;
-      border: 1px solid var(--gold);
-      text-decoration: none;
-      padding: 0.62rem 1rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: background 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; background: var(--accent); color: #ffffff;
+      border: 1px solid var(--gold); text-decoration: none; padding: 0.62rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
     }
     [data-theme="dark"] .read-btn { color: #0b1310; }
     .read-btn:hover { background: var(--accent-hover); }
 
-    .footer-note {
-      margin-top: 2.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+    /* Modals */
+    .study-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 120; background: rgba(15, 20, 18, 0.65); backdrop-filter: blur(3px);
+      align-items: center; justify-content: center; padding: 1rem;
     }
+    .study-modal-overlay.open { display: flex; }
+    .study-modal {
+      background: var(--surface); color: var(--text); border: 2px solid var(--gold); border-radius: 18px;
+      width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+    .study-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+    .study-modal-header h2 { margin: 0; font-size: 1.15rem; }
+    .study-modal-body { padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem; }
+    .study-item-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
+    .study-item-card h4 { margin: 0 0 0.35rem; font-family: var(--font-ar); font-size: 1.2rem; color: var(--accent); }
+    .study-item-card p { margin: 0 0 0.45rem; font-size: 0.93rem; line-height: 1.7; }
+    .flashcard-box { background: var(--surface-alt); border: 1.5px solid var(--gold); border-radius: 16px; padding: 1.4rem 1.25rem; text-align: center; min-height: 190px; display: flex; flex-direction: column; justify-content: center; gap: 0.85rem; }
+    .flashcard-q { font-family: var(--font-ar); font-size: 1.35rem; font-weight: 700; }
+    .flashcard-a { font-family: var(--font-ar); font-size: 1.15rem; color: var(--accent); border-top: 1px dashed var(--border); padding-top: 0.75rem; display: none; }
+    .flashcard-a.revealed { display: block; }
+
+    .footer-note { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.88rem; }
 
     @media (max-width: 820px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 1.5rem 1.15rem;
-      }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 1.5rem 1.15rem; }
       .hero-stats, .hero-cta-row { justify-content: center; }
       .book-mockup { width: 195px; min-height: 255px; }
+      .study-dashboard { grid-template-columns: 1fr; }
       .parts-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -716,7 +565,8 @@
       <span class="topbar-emblem" aria-hidden="true">ت</span>
       <span>تيسير مصطلح الحديث — المكتبة التفاعلية</span>
     </div>
-    <div class="topbar-controls" role="group" aria-label="رنگ اور تھیم">
+    <div class="topbar-controls" role="group" aria-label="رنگ اور ایپ آپشنز">
+      <button type="button" id="btn-install-pwa" class="tool-pill-btn" style="display:none;">📲 ایپ انسٹال کریں</button>
       <button type="button" class="theme-btn" data-theme-choice="light">☀️ کلاسیکی</button>
       <button type="button" class="theme-btn" data-theme-choice="sepia">📜 مخطوطہ</button>
       <button type="button" class="theme-btn" data-theme-choice="dark">🌙 شب</button>
@@ -726,26 +576,10 @@
   <main class="container">
     <section class="hero-frame">
       <div class="hero-inner">
-        <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="3" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="3" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="3" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="3" fill="currentColor"/>
-        </svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/><path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>
+        <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/><path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/><path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/><path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>
 
         <div class="book-mockup-wrap">
           <div class="book-mockup">
@@ -781,6 +615,25 @@
       </div>
     </section>
 
+    <section class="study-dashboard" aria-label="مطالعہ کی پیشرفت اور علمی آلات">
+      <div class="dash-card">
+        <h3>📊 آپ کی مجموعی پیشرفت اور روزانہ ہدف</h3>
+        <div class="progress-track"><div class="progress-bar-inner" id="overall-progress-bar"></div></div>
+        <div class="dash-meta-row">
+          <span id="overall-progress-text">0 / 183 صفحات مطالعہ شدہ (0%)</span>
+          <span id="daily-goal-text">آج کا ہدف: 0 / 10 صفحات</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>🎓 طلبہ کے لیے علمی آلات</h3>
+        <div class="study-tools-grid">
+          <button type="button" class="study-tool-btn" id="hub-btn-glossary"><span class="ico">📖</span><span>اصطلاحات لغت</span></button>
+          <button type="button" class="study-tool-btn" id="hub-btn-flashcards"><span class="ico">🧠</span><span>فلیش کارڈز</span></button>
+          <button type="button" class="study-tool-btn" id="hub-btn-notes"><span class="ico">📝</span><span>میرے نوٹس</span></button>
+        </div>
+      </div>
+    </section>
+
     <section id="resume-banner" class="resume-banner" aria-label="آخری مطالعہ جاری رکھیں">
       <div class="resume-info">
         <span class="resume-kicker">🔖 جہاں آپ نے مطالعہ چھوڑا تھا</span>
@@ -790,13 +643,16 @@
       <a class="cta-primary" id="resume-link" href="taysir_al_mustalah_part1_p1_38.html">مطالعہ جاری رکھیں ←</a>
     </section>
 
-    <section class="search-panel" aria-label="پوری کتاب کی فہرست میں تلاش">
+    <section class="search-panel" aria-label="پوری کتاب میں تلاش">
       <div class="search-panel-header">
-        <h2>🔍 پوری کتاب کے ابواب میں تلاش کریں</h2>
-        <span>تمام 6 حصوں اور 101 عنوانات میں فوری تلاش</span>
+        <h2>🔍 پوری کتاب میں فوری تلاش</h2>
+        <div class="search-mode-tabs">
+          <button type="button" class="search-tab-btn active" data-search-mode="chapters">📑 ابواب میں تلاش (101)</button>
+          <button type="button" class="search-tab-btn" data-search-mode="fulltext">🔎 مکمل متن میں تلاش (39,617 الفاظ)</button>
+        </div>
       </div>
       <div class="global-search-bar">
-        <input id="global-search-input" type="search" placeholder="کسی باب یا موضوع کا نام لکھیں (مثلاً: الصحيح، المدلس، الجرح، المعلل)..." aria-label="ابواب میں تلاش" />
+        <input id="global-search-input" type="search" placeholder="کسی باب، حدیث یا لفظ کا نام لکھیں (مثلاً: الصحيح، المدلس، الجرح، المعلل)..." aria-label="کتاب میں تلاش" />
         <button type="button" id="btn-clear-global-search" class="clear-search-btn">صاف کریں</button>
       </div>
       <div class="quick-topics-row">
@@ -816,6 +672,7 @@
           <a class="topic-chip" href="taysir_al_mustalah_part6_p159_183.html?page=page_0177">المصادر والمراجع</a>
       </div>
       <div class="global-search-results" id="global-search-results">
+        <div id="search-count-label" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.5rem;"></div>
         <div class="search-results-grid" id="search-results-grid"></div>
       </div>
     </section>
@@ -824,12 +681,12 @@
       <div class="section-header">
         <div>
           <h2 id="parts-heading">کتاب کے تمام حصوں کی فہرست</h2>
-          <p>کسی بھی حصے یا اس کے اندر موجود کسی بھی باب پر کلک کریں؛ ہر حصے کے اوپر اور نیچے «فہرست»، «پچھلا حصہ» اور «اگلا حصہ» کے بٹن موجود ہیں۔</p>
+          <p>کسی بھی حصے یا باب پر کلک کریں؛ ہر حصے کے اوپر اور نیچے «فہرست»، «پچھلا حصہ» اور «اگلا حصہ» کے بٹن موجود ہیں۔</p>
         </div>
       </div>
 
       <div class="parts-grid">
-      <article class="part-card" data-part="1">
+      <article class="part-card" data-part="1" data-dstart="1" data-pages="38">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">١</span>
@@ -848,6 +705,7 @@
           <span class="meta-chip">📄 38 صفحات</span>
           <span class="meta-chip">⏱ 43 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 53 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="1" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -883,7 +741,7 @@
         </div>
       </article>
 
-      <article class="part-card" data-part="2">
+      <article class="part-card" data-part="2" data-dstart="39" data-pages="32">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">٢</span>
@@ -902,6 +760,7 @@
           <span class="meta-chip">📄 32 صفحات</span>
           <span class="meta-chip">⏱ 47 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 56 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="2" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -935,7 +794,7 @@
         </div>
       </article>
 
-      <article class="part-card" data-part="3">
+      <article class="part-card" data-part="3" data-dstart="1" data-pages="30">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">٣</span>
@@ -954,6 +813,7 @@
           <span class="meta-chip">📄 30 صفحات</span>
           <span class="meta-chip">⏱ 46 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 58 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="3" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -992,7 +852,7 @@
         </div>
       </article>
 
-      <article class="part-card" data-part="4">
+      <article class="part-card" data-part="4" data-dstart="1" data-pages="30">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">٤</span>
@@ -1011,6 +871,7 @@
           <span class="meta-chip">📄 30 صفحات</span>
           <span class="meta-chip">⏱ 37 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 48 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="4" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -1043,7 +904,7 @@
         </div>
       </article>
 
-      <article class="part-card" data-part="5">
+      <article class="part-card" data-part="5" data-dstart="1" data-pages="28">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">٥</span>
@@ -1062,6 +923,7 @@
           <span class="meta-chip">📄 28 صفحات</span>
           <span class="meta-chip">⏱ 40 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 52 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="5" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -1088,7 +950,7 @@
         </div>
       </article>
 
-      <article class="part-card" data-part="6">
+      <article class="part-card" data-part="6" data-dstart="1" data-pages="25">
         <div class="part-card-top">
           <div class="part-badge-row">
             <span class="part-medallion">٦</span>
@@ -1107,6 +969,7 @@
           <span class="meta-chip">📄 25 صفحات</span>
           <span class="meta-chip">⏱ 35 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 51 منٹ آڈیو</span>
+          <span class="meta-chip part-progress-chip" data-part-chip="6" style="display:none;"></span>
         </div>
 
         <details class="part-chapters-details">
@@ -1143,16 +1006,29 @@
     </section>
 
     <footer class="footer-note">
-      تيسير مصطلح الحديث — الدكتور محمود الطحان · تمام 6 حصے (183 صفحات) باہم منسلک ہیں
+      تيسير مصطلح الحديث — الدكتور محمود الطحان · تمام 6 حصے (183 صفحات) باہم منسلک ہیں · آف لائن PWA سپورٹ کے ساتھ
     </footer>
   </main>
 
+  <div class="study-modal-overlay" id="study-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="study-modal-title">
+    <div class="study-modal">
+      <div class="study-modal-header">
+        <h2 id="study-modal-title">علمی ٹول</h2>
+        <button type="button" class="theme-btn" id="study-modal-close">✕ بند کریں</button>
+      </div>
+      <div class="study-modal-body" id="study-modal-body"></div>
+    </div>
+  </div>
+
   <script id="book-chapters-index" type="application/json">[{"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "غلاف الكتاب", "printedPage": "١", "pageId": "page_0001"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "صفحة العنوان المختصر", "printedPage": "٢", "pageId": "page_0002"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "صفحة العنوان الرئيسية", "printedPage": "٣", "pageId": "page_0003"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "بيانات الطبعة والنشر", "printedPage": "٤", "pageId": "page_0004"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "مقدمة الطبعة السابعة", "printedPage": "٥", "pageId": "page_0005"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "مقدمة المؤلف", "printedPage": "٦", "pageId": "page_0006"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المقدمة", "printedPage": "٩", "pageId": "page_0009"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "نبذة تاريخية عن نشأة علم المصطلح والأطوار التي مر بها", "printedPage": "١١", "pageId": "page_0011"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "أشهر المصنفات في علم المصطلح", "printedPage": "١٢", "pageId": "page_0012"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "تعريفات أولية", "printedPage": "١٥", "pageId": "page_0015"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الباب الأول: الخبر", "printedPage": "١٩", "pageId": "page_0019"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الفصل الأول: تقسيم الخبر باعتبار وصوله إلينا", "printedPage": "٢١", "pageId": "page_0021"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المبحث الثاني: خبر الآحاد", "printedPage": "٢٣", "pageId": "page_0023"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المشهور", "printedPage": "٢٤", "pageId": "page_0024"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "العزيز", "printedPage": "٢٦", "pageId": "page_0026"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الغريب", "printedPage": "٢٧", "pageId": "page_0027"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه", "printedPage": "٢٩", "pageId": "page_0029"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الفصل الثاني: الخبر المقبول", "printedPage": "٣٠", "pageId": "page_0030"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الصحيح", "printedPage": "٣١", "pageId": "page_0031"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الحسن", "printedPage": "٣٩", "pageId": "page_0039"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الصحيح لغيره والحسن لغيره", "printedPage": "٤٣", "pageId": "page_0043"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "خبر الآحاد المقبول المحتف بالقرائن", "printedPage": "٤٤", "pageId": "page_0044"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثاني: المحكم ومختلف الحديث", "printedPage": "٤٦", "pageId": "page_0046"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "ناسخ الحديث ومنسوخه", "printedPage": "٤٨", "pageId": "page_0048"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الفصل الثالث: الخبر المردود", "printedPage": "٥٠", "pageId": "page_0050"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الأول: الضعيف", "printedPage": "٥١", "pageId": "page_0051"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثاني: المردود بسبب سقط من الإسناد", "printedPage": "٥٤", "pageId": "page_0054"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعلّق", "printedPage": "٥٥", "pageId": "page_0055"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المرسل", "printedPage": "٥٦", "pageId": "page_0056"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعضل", "printedPage": "٥٩", "pageId": "page_0059"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المنقطع", "printedPage": "٦٠", "pageId": "page_0060"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المدلّس", "printedPage": "٦١", "pageId": "page_0061"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المرسل الخفي", "printedPage": "٦٦", "pageId": "page_0066"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعنعن والمؤنن", "printedPage": "٦٧", "pageId": "page_0067"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثالث: المردود بسبب طعن في الراوي", "printedPage": "٦٩", "pageId": "page_0069"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الموضوع", "printedPage": "٧٠", "pageId": "page_0070"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَتْرُوك", "printedPage": "٧٣", "pageId": "page_0073"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُنْكَر", "printedPage": "٧٤", "pageId": "page_0074"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُنْكَر / المَعْروف", "printedPage": "٧٥", "pageId": "page_0075"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَعْروف / المُعَلَّل", "printedPage": "٧٦", "pageId": "page_0076"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُعَلَّل", "printedPage": "٧٧", "pageId": "page_0077"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المخالَفة للثقات / المُدْرَج", "printedPage": "٧٩", "pageId": "page_0079"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُدْرَج", "printedPage": "٨٠", "pageId": "page_0080"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَقلوب", "printedPage": "٨٢", "pageId": "page_0082"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَزِيد في مُتَّصِل الأسانيد", "printedPage": "٨٤", "pageId": "page_0084"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَزِيد في مُتَّصِل الأسانيد / المُضْطَرِب", "printedPage": "٨٥", "pageId": "page_0085"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُضْطَرِب", "printedPage": "٨٦", "pageId": "page_0086"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُضْطَرِب / المُصَحَّف", "printedPage": "٨٧", "pageId": "page_0087"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُصَحَّف", "printedPage": "٨٨", "pageId": "page_0088"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الشَّاذ والمحفوظ", "printedPage": "٩٠", "pageId": "page_0090"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الشَّاذ والمحفوظ / الجهالة بالرَّاوى", "printedPage": "٩١", "pageId": "page_0091"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الجهالة بالرَّاوى", "printedPage": "٩٢", "pageId": "page_0092"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الجهالة بالرَّاوى / البِدْعَة", "printedPage": "٩٤", "pageId": "page_0094"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "البِدْعَة / سوء الحفظ", "printedPage": "٩٥", "pageId": "page_0095"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الفصل الرابع: الخبر المُشْتَرَك بين المقبول والمردود — الحديث القُدْسىّ", "printedPage": "٩٦", "pageId": "page_0096"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الحديث القُدْسىّ / المَرْفوعُ", "printedPage": "٩٧", "pageId": "page_0097"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَرْفوعُ / المَوْقوف", "printedPage": "٩٨", "pageId": "page_0098"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَوْقوف", "printedPage": "٩٩", "pageId": "page_0099"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المَقْطوعُ", "printedPage": "١٠١", "pageId": "page_0101"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المَقْطوعُ / المبحث الثانى: المُسْنَد", "printedPage": "١٠٢", "pageId": "page_0102"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المُتَّصِل / زيادَات الثِّقات", "printedPage": "١٠٣", "pageId": "page_0103"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "زيادَات الثِّقات", "printedPage": "١٠٤", "pageId": "page_0104"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "زيادَات الثِّقات / الاعْتِبار والمُتَابِع والشاهِد", "printedPage": "١٠٦", "pageId": "page_0106"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الاعتبار والمتابع والشاهد", "printedPage": "١٠٧", "pageId": "page_0107"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل", "printedPage": "١٠٩", "pageId": "page_0109"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الأول: في الراوي وشروط قبوله", "printedPage": "١١١", "pageId": "page_0111"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثاني: فكرة عامة عن كتب الجرح والتعديل", "printedPage": "١١٥", "pageId": "page_0115"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثالث: مراتب الجرح والتعديل", "printedPage": "١١٦", "pageId": "page_0116"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الباب الثالث: الرواية وآدابها وكيفية ضبطها", "printedPage": "١١٩", "pageId": "page_0119"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الفصل الأول: كيفية ضبط الرواية وطرق تحملها", "printedPage": "١٢١", "pageId": "page_0121"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الأول: كيفية سماع الحديث وتحمله وصفة ضبطه", "printedPage": "١٢٢", "pageId": "page_0122"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثاني: طرق التحمل وصيغ الأداء", "printedPage": "١٢٣", "pageId": "page_0123"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "طرق التحمل وصيغ الأداء", "printedPage": "١٢٥", "pageId": "page_0125"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "كتابة الحديث وضبطه والتصنيف فيه", "printedPage": "١٢٩", "pageId": "page_0129"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "صفة رواية الحديث", "printedPage": "١٣٣", "pageId": "page_0133"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "غريب الحديث", "printedPage": "١٣٥", "pageId": "page_0135"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "آداب المحدث", "printedPage": "١٣٦", "pageId": "page_0136"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "آداب طالب الحديث", "printedPage": "١٣٧", "pageId": "page_0137"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الباب الرابع: الإسناد وما يتعلق به", "printedPage": "١٣٩", "pageId": "page_0139"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الفصل الأول: لطائف الإسناد", "printedPage": "١٤١", "pageId": "page_0141"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الفصل الثاني: معرفة الرواة", "printedPage": "١٥٢", "pageId": "page_0152"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "معرفة التابعين", "printedPage": "١٥٦", "pageId": "page_0156"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "معرفة الإخوة والأخوات", "printedPage": "١٥٧", "pageId": "page_0157"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "المتفق والمفترق", "printedPage": "١٥٨", "pageId": "page_0158"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المؤتلف والمختلف", "printedPage": "١٥٩", "pageId": "page_0159"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المتشابه", "printedPage": "١٦٠", "pageId": "page_0160"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المهمل", "printedPage": "١٦١", "pageId": "page_0161"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المبهمات", "printedPage": "١٦٢", "pageId": "page_0162"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الوحدان", "printedPage": "١٦٤", "pageId": "page_0164"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المفردات من الأسماء والكنى والألقاب", "printedPage": "١٦٥", "pageId": "page_0165"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة أسماء من اشتهروا بكناهم", "printedPage": "١٦٦", "pageId": "page_0166"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الألقاب", "printedPage": "١٦٨", "pageId": "page_0168"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المنسوبين إلى غير آبائهم", "printedPage": "١٦٩", "pageId": "page_0169"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة النسب التي على خلاف ظاهرها", "printedPage": "١٧٠", "pageId": "page_0170"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة تواريخ الرواة", "printedPage": "١٧١", "pageId": "page_0171"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة من اختلط من الثقات", "printedPage": "١٧٢", "pageId": "page_0172"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة طبقات العلماء والرواة", "printedPage": "١٧٣", "pageId": "page_0173"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الموالى من الرواة والعلماء", "printedPage": "١٧٤", "pageId": "page_0174"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة أوطان الرواة وبلدانهم", "printedPage": "١٧٥", "pageId": "page_0175"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المصادر والمراجع", "printedPage": "١٧٧", "pageId": "page_0177"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "فهرس الموضوعات", "printedPage": "١٧٩", "pageId": "page_0179"}]</script>
+  <script src="assets/study-data.js"></script>
   <script>
     (function () {
       const bookKey = "iiab_state_تيسير مصطلح الحديث";
+      const totalBookPages = 183;
       const buttons = document.querySelectorAll("[data-theme-choice]");
       const chaptersIndex = JSON.parse(document.getElementById("book-chapters-index").textContent || "[]");
+      let searchMode = "chapters";
 
       function normalizeSearch(str) {
         return (str || "")
@@ -1178,83 +1054,285 @@
         });
       }
 
-      function loadState() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(bookKey) || "{}");
-          applyTheme(saved.theme || "light");
-          if (saved.lastRead && saved.lastRead.file) {
-            const banner = document.getElementById("resume-banner");
-            const titleEl = document.getElementById("resume-title");
-            const metaEl = document.getElementById("resume-meta");
-            const linkEl = document.getElementById("resume-link");
-            titleEl.textContent = saved.lastRead.chapterTitle || "تيسير مصطلح الحديث";
-            const partInfo = saved.lastRead.partLabel ? saved.lastRead.partLabel + " · " : "";
-            const pageInfo = saved.lastRead.printedPage ? "صفحہ " + saved.lastRead.printedPage : "";
-            metaEl.textContent = partInfo + pageInfo;
-            linkEl.href = saved.lastRead.file + (saved.lastRead.pageId ? "?page=" + saved.lastRead.pageId : "");
-            banner.classList.add("visible");
-          }
-        } catch (_) {
-          applyTheme("light");
-        }
+      function getSaved() {
+        try { return JSON.parse(localStorage.getItem(bookKey) || "{}"); } catch (_) { return {}; }
       }
 
-      function saveTheme(theme) {
+      function saveShared(patch) {
         try {
-          const saved = JSON.parse(localStorage.getItem(bookKey) || "{}");
-          saved.theme = theme;
-          localStorage.setItem(bookKey, JSON.stringify(saved));
+          const saved = getSaved();
+          localStorage.setItem(bookKey, JSON.stringify(Object.assign(saved, patch)));
         } catch (_) {}
+      }
+
+      function loadState() {
+        const saved = getSaved();
+        applyTheme(saved.theme || "light");
+
+        // Resume banner
+        if (saved.lastRead && saved.lastRead.file) {
+          const banner = document.getElementById("resume-banner");
+          document.getElementById("resume-title").textContent = saved.lastRead.chapterTitle || "تيسير مصطلح الحديث";
+          const partInfo = saved.lastRead.partLabel ? saved.lastRead.partLabel + " · " : "";
+          const pageInfo = saved.lastRead.printedPage ? "صفحہ " + saved.lastRead.printedPage : "";
+          document.getElementById("resume-meta").textContent = partInfo + pageInfo;
+          document.getElementById("resume-link").href = saved.lastRead.file + (saved.lastRead.pageId ? "?page=" + saved.lastRead.pageId : "");
+          banner.classList.add("visible");
+        }
+
+        // Overall progress & daily goal
+        const visited = saved.visitedPages || {};
+        const visitedCount = Object.keys(visited).length;
+        const pct = totalBookPages ? Math.min(100, Math.round((visitedCount / totalBookPages) * 100)) : 0;
+        document.getElementById("overall-progress-bar").style.width = pct + "%";
+        document.getElementById("overall-progress-text").textContent = `${visitedCount} / ${totalBookPages} صفحات مطالعہ شدہ (${pct}%)`;
+
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const daily = saved.dailyGoal && saved.dailyGoal.date === todayKey ? (saved.dailyGoal.pages || []).length : 0;
+        document.getElementById("daily-goal-text").textContent = `آج کا ہدف: ${daily} / 10 صفحات`;
+
+        // Per-part progress chips
+        const partRanges = [
+          [1, 1, 38], [2, 39, 70], [3, 71, 100], [4, 101, 130], [5, 131, 158], [6, 159, 183]
+        ];
+        partRanges.forEach(([pNum, s, e]) => {
+          let seen = 0;
+          for (let n = s; n <= e; n++) {
+            const pid = "page_" + String(n).padStart(4, "0");
+            if (visited[pid]) seen += 1;
+          }
+          const chip = document.querySelector(`[data-part-chip="${pNum}"]`);
+          if (chip && seen > 0) {
+            const tot = e - s + 1;
+            chip.style.display = "inline-block";
+            chip.textContent = seen >= tot ? "✓ مکمل" : `📖 ${seen}/${tot} پڑھے`;
+          }
+        });
       }
 
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const t = btn.getAttribute("data-theme-choice");
           applyTheme(t);
-          saveTheme(t);
+          saveShared({ theme: t });
         });
       });
 
+      /* ---- Dual Search (Chapters vs Full-Text) ---- */
       const searchInput = document.getElementById("global-search-input");
       const resultsWrap = document.getElementById("global-search-results");
       const resultsGrid = document.getElementById("search-results-grid");
+      const countLabel = document.getElementById("search-count-label");
       const clearBtn = document.getElementById("btn-clear-global-search");
+      const tabBtns = document.querySelectorAll(".search-tab-btn");
 
-      function runGlobalSearch(q) {
+      function runSearch(q) {
         const norm = normalizeSearch(q);
         resultsGrid.innerHTML = "";
         if (!norm) {
           resultsWrap.classList.remove("open");
           return;
         }
-        const hits = chaptersIndex.filter((item) => normalizeSearch(item.title).includes(norm));
         resultsWrap.classList.add("open");
-        if (!hits.length) {
-          resultsGrid.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;">کوئی باب نہیں ملا۔</div>';
+
+        if (searchMode === "chapters") {
+          const hits = chaptersIndex.filter((item) => normalizeSearch(item.title).includes(norm));
+          countLabel.textContent = hits.length ? `${hits.length} ابواب ملے:` : "کوئی باب نہیں ملا۔";
+          hits.forEach((item) => {
+            const a = document.createElement("a");
+            a.className = "search-hit";
+            a.href = `${item.filename}?page=${item.pageId}`;
+            a.innerHTML = `<span class="search-hit-meta">${item.partLabel} · ص ${item.printedPage}</span><span class="search-hit-title">${item.title}</span>`;
+            resultsGrid.appendChild(a);
+          });
           return;
         }
-        hits.forEach((item) => {
+
+        // Full-text mode
+        if (norm.length < 2) {
+          countLabel.textContent = "مکمل متن میں تلاش کے لیے کم از کم 2 حروف لکھیں۔";
+          return;
+        }
+        if (!window.BOOK_SEARCH_INDEX) {
+          countLabel.textContent = "مکمل کتاب کا انڈیکس لوڈ کیا جا رہا ہے...";
+          const sc = document.createElement("script");
+          sc.src = "assets/search-index.js";
+          sc.onload = () => runSearch(searchInput.value);
+          document.head.appendChild(sc);
+          return;
+        }
+        const idxData = window.BOOK_SEARCH_INDEX;
+        const hits = [];
+        for (let i = 0; i < idxData.length; i++) {
+          if (idxData[i].n.includes(norm)) {
+            hits.push(idxData[i]);
+            if (hits.length >= 60) break;
+          }
+        }
+        countLabel.textContent = hits.length ? `${hits.length}${hits.length === 60 ? "+" : ""} جملے ملے:` : "مکمل کتاب میں کوئی نتیجہ نہیں ملا۔";
+        hits.forEach((m) => {
           const a = document.createElement("a");
           a.className = "search-hit";
-          a.href = `${item.filename}?page=${item.pageId}`;
-          const t = document.createElement("span");
-          t.className = "search-hit-title";
-          t.textContent = item.title;
-          const m = document.createElement("span");
-          m.className = "search-hit-meta";
-          m.textContent = `${item.partLabel} · ص ${item.printedPage}`;
-          a.appendChild(t);
-          a.appendChild(m);
+          a.href = `${m.f}?page=${m.pid}&seg=${m.sid}`;
+          a.innerHTML = `<span class="search-hit-meta">${m.pl} · ص ${m.pp} — ${m.ch}</span><span class="search-hit-title">${m.t}</span>`;
           resultsGrid.appendChild(a);
         });
       }
 
-      searchInput.addEventListener("input", (e) => runGlobalSearch(e.target.value));
+      tabBtns.forEach((tb) => {
+        tb.addEventListener("click", () => {
+          searchMode = tb.getAttribute("data-search-mode");
+          tabBtns.forEach((b) => b.classList.toggle("active", b === tb));
+          if (searchMode === "fulltext" && !window.BOOK_SEARCH_INDEX) {
+            const sc = document.createElement("script");
+            sc.src = "assets/search-index.js";
+            sc.onload = () => { if (searchInput.value) runSearch(searchInput.value); };
+            document.head.appendChild(sc);
+          }
+          runSearch(searchInput.value);
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => runSearch(e.target.value));
       clearBtn.addEventListener("click", () => {
         searchInput.value = "";
-        runGlobalSearch("");
+        runSearch("");
         searchInput.focus();
       });
+
+      /* ---- Study Hub Modals on Index ---- */
+      const overlay = document.getElementById("study-modal-overlay");
+      const mTitle = document.getElementById("study-modal-title");
+      const mBody = document.getElementById("study-modal-body");
+      function openModal(title, fn) {
+        mTitle.textContent = title;
+        mBody.innerHTML = "";
+        fn(mBody);
+        overlay.classList.add("open");
+      }
+      function closeModal() { overlay.classList.remove("open"); }
+      document.getElementById("study-modal-close").onclick = closeModal;
+      overlay.onclick = (e) => { if (e.target === overlay) closeModal(); };
+
+      document.getElementById("hub-btn-glossary").onclick = () => {
+        const terms = window.BOOK_GLOSSARY || [];
+        openModal("📖 اصطلاحاتِ حدیث لغت", (body) => {
+          const inp = document.createElement("input");
+          inp.type = "search";
+          inp.placeholder = "کوئی اصطلاح تلاش کریں...";
+          inp.style.cssText = "width:100%;padding:0.55rem 0.8rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);";
+          const list = document.createElement("div");
+          list.style.cssText = "display:flex;flex-direction:column;gap:0.65rem;";
+          function render(q) {
+            const nq = normalizeSearch(q);
+            list.innerHTML = "";
+            terms.filter((t) => !nq || normalizeSearch(t.term + " " + t.urTitle + " " + t.meaning).includes(nq)).forEach((t) => {
+              const card = document.createElement("div");
+              card.className = "study-item-card";
+              card.innerHTML = `<h4>${t.term} — <span style="font-size:0.9rem;color:var(--text-muted);">${t.urTitle}</span></h4><p>${t.meaning}</p><a class="theme-btn" style="text-decoration:none;display:inline-block;" href="${t.file}?page=${t.pageId}">کتاب میں دیکھیں (ص ${t.printedPage}) ←</a>`;
+              list.appendChild(card);
+            });
+          }
+          inp.oninput = (e) => render(e.target.value);
+          body.append(inp, list);
+          render("");
+        });
+      };
+
+      document.getElementById("hub-btn-flashcards").onclick = () => {
+        const deck = window.BOOK_FLASHCARDS || [];
+        openModal("🧠 فلیش کارڈز و خود آزمائی", (body) => {
+          let idx = 0;
+          const saved = getSaved();
+          const mastered = saved.masteredCards || {};
+          const score = document.createElement("div");
+          score.style.cssText = "font-size:0.86rem;color:var(--text-muted);display:flex;justify-content:space-between;";
+          const box = document.createElement("div");
+          box.className = "flashcard-box";
+          const nav = document.createElement("div");
+          nav.style.cssText = "display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;";
+
+          function render() {
+            if (!deck.length) return;
+            if (idx < 0) idx = deck.length - 1;
+            if (idx >= deck.length) idx = 0;
+            const c = deck[idx];
+            const mCount = deck.filter((x) => mastered[x.id]).length;
+            score.innerHTML = `<span>کارڈ ${idx + 1} از ${deck.length}</span><span>یاد شدہ: ${mCount} / ${deck.length}</span>`;
+            box.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);">${c.partLabel} · ص ${c.printedPage}</div><div class="flashcard-q">${c.q}</div><div class="flashcard-a" id="hub-fc-ans">${c.a}<div style="margin-top:0.65rem;"><a class="theme-btn" style="text-decoration:none;" href="${c.file}?page=${c.pageId}">حوالہ دیکھیں ←</a></div></div>`;
+            nav.innerHTML = "";
+            const p = document.createElement("button"); p.className = "theme-btn"; p.textContent = "→ پچھلا"; p.onclick = () => { idx -= 1; render(); };
+            const r = document.createElement("button"); r.className = "cta-primary"; r.style.padding = "0.4rem 0.9rem"; r.textContent = "جواب دیکھیں"; r.onclick = () => document.getElementById("hub-fc-ans")?.classList.toggle("revealed");
+            const m = document.createElement("button"); m.className = "theme-btn" + (mastered[c.id] ? " active" : ""); m.textContent = mastered[c.id] ? "✓ یاد ہو گیا" : "یاد کا نشان";
+            m.onclick = () => {
+              if (mastered[c.id]) delete mastered[c.id]; else mastered[c.id] = true;
+              saveShared({ masteredCards: mastered });
+              render();
+            };
+            const n = document.createElement("button"); n.className = "theme-btn"; n.textContent = "اگلا ←"; n.onclick = () => { idx += 1; render(); };
+            nav.append(p, r, m, n);
+          }
+          body.append(score, box, nav);
+          render();
+        });
+      };
+
+      document.getElementById("hub-btn-notes").onclick = () => {
+        openModal("📝 میرے نوٹس اور ہائی لائٹس", (body) => {
+          const saved = getSaved();
+          const notes = saved.notes || {};
+          const entries = Object.entries(notes);
+          const bar = document.createElement("div");
+          bar.style.cssText = "display:flex;gap:0.5rem;flex-wrap:wrap;";
+          const expMd = document.createElement("button");
+          expMd.className = "theme-btn";
+          expMd.textContent = "⬇ Markdown برآمد کریں";
+          expMd.onclick = () => {
+            const md = entries.map(([, n]) => `### ${n.label || ""} (ص ${n.printedPage || ""})\n> ${n.text}\n${n.note ? "\n**نوٹ:** " + n.note + "\n" : ""}`).join("\n---\n\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([md || "کوئی نوٹ نہیں۔"], { type: "text/markdown;charset=utf-8" }));
+            a.download = "taysir-notes.md";
+            a.click();
+          };
+          bar.appendChild(expMd);
+          body.appendChild(bar);
+
+          if (!entries.length) {
+            const empty = document.createElement("p");
+            empty.style.color = "var(--text-muted)";
+            empty.textContent = "ابھی کوئی نوٹ یا ہائی لائٹ محفوظ نہیں ہے۔ کسی بھی حصے میں کسی جملے پر کلک کر کے نوٹ یا ہائی لائٹ شامل کریں۔";
+            body.appendChild(empty);
+            return;
+          }
+          entries.sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0)).forEach(([segId, n]) => {
+            const card = document.createElement("div");
+            card.className = "study-item-card";
+            card.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);">${n.label || ""} · ص ${n.printedPage || ""}</div><p style="font-family:var(--font-ar);font-size:1.1rem;">${n.text}</p>${n.note ? `<p style="color:var(--accent);font-weight:700;">📝 ${n.note}</p>` : ""}<a class="theme-btn" style="text-decoration:none;display:inline-block;" href="${n.file}?page=${n.pageId}&seg=${segId}">صفحے پر جائیں ←</a>`;
+            body.appendChild(card);
+          });
+        });
+      };
+
+      /* ---- PWA Install & Service Worker ---- */
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("btn-install-pwa");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-block";
+      });
+      if (installBtn) {
+        installBtn.onclick = async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.style.display = "none";
+        };
+      }
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
 
       loadState();
     })();

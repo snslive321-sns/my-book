@@ -1,0 +1,19 @@
+{
+  "name": "تيسير مصطلح الحديث — المكتبة الصوتية التفاعلية",
+  "short_name": "تيسير مصطلح الحديث",
+  "description": "مکمل انٹرایکٹو آڈیو کتاب مع مطالعہ، تلاش، ہائی لائٹ، نوٹس اور فلیش کارڈز",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ur",
+  "background_color": "#f6f1e4",
+  "theme_color": "#0f5132",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
