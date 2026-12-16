@@ -390,17 +390,102 @@ body:not([data-highlight="off"]) .word-token.active-word { background: var(--wor
   .audio-dock { padding: 0.45rem 0.6rem; }
 }
 
-/* PART-NAV-STYLES-START */
+
+/* CLASSICAL-THEME-OVERRIDE-START */
+:root {
+  --bg: #f6f1e4;
+  --surface: #fffdf8;
+  --surface-alt: #efe7d4;
+  --text: #1f1a14;
+  --text-muted: #5c5144;
+  --accent: #0f5132;
+  --accent-soft: rgba(15, 81, 50, 0.12);
+  --gold: #b08427;
+  --gold-soft: rgba(176, 132, 39, 0.14);
+  --word-hl: #fde047;
+  --word-hl-text: #111827;
+  --sent-hl: rgba(15, 81, 50, 0.11);
+  --border: #dfd3b8;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1412;
+  --surface: #161e1b;
+  --surface-alt: #1f2a26;
+  --text: #edeae0;
+  --text-muted: #a3b1aa;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
+  --gold: #eab308;
+  --gold-soft: rgba(234, 179, 8, 0.14);
+  --word-hl: #f59e0b;
+  --word-hl-text: #111827;
+  --sent-hl: rgba(52, 211, 153, 0.15);
+  --border: #2a3832;
+}
+
+[data-theme="sepia"] {
+  --bg: #efe3c8;
+  --surface: #f9f1de;
+  --surface-alt: #e6d5b2;
+  --text: #362819;
+  --text-muted: #6c5840;
+  --accent: #7c2d12;
+  --accent-soft: rgba(124, 45, 18, 0.12);
+  --gold: #a16207;
+  --gold-soft: rgba(161, 98, 7, 0.15);
+  --word-hl: #fcd34d;
+  --word-hl-text: #291d12;
+  --sent-hl: rgba(124, 45, 18, 0.10);
+  --border: #d5c198;
+}
+
+body {
+  font-family: 'Noto Naskh Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.app-header {
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.book-cover {
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--border), 0 8px 24px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.book-cover::before {
+  content: "﷽";
+  display: block;
+  font-family: var(--font-ar);
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.book-cover .cover-author {
+  color: var(--accent);
+  font-family: var(--font-ar);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.book-page {
+  content-visibility: auto;
+  contain-intrinsic-size: 720px;
+}
+
 .part-nav-bar {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--gold);
   border-radius: 14px;
   padding: 0.8rem 1rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
   font-family: 'Noto Naskh Arabic', 'Inter', system-ui, sans-serif;
 }
 .part-nav-bar.part-nav-bottom {
@@ -427,23 +512,23 @@ body:not([data-highlight="off"]) .word-token.active-word { background: var(--wor
   color: var(--text);
   text-decoration: none;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
   white-space: nowrap;
 }
 a.part-nav-btn:hover {
-  border-color: var(--accent);
+  border-color: var(--gold);
   color: var(--accent);
   background: var(--accent-soft);
   transform: translateY(-1px);
 }
 .part-nav-btn.part-nav-index {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--gold);
   color: #ffffff;
 }
 [data-theme="dark"] .part-nav-btn.part-nav-index {
-  color: #0b1315;
+  color: #0b1310;
 }
 a.part-nav-btn.part-nav-index:hover {
   opacity: 0.92;
@@ -451,18 +536,19 @@ a.part-nav-btn.part-nav-index:hover {
   background: var(--accent);
 }
 [data-theme="dark"] a.part-nav-btn.part-nav-index:hover {
-  color: #0b1315;
+  color: #0b1310;
 }
 .part-nav-btn.disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
   pointer-events: none;
 }
 .part-nav-status {
   width: 100%;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
+  font-weight: 600;
 }
 @media (max-width: 600px) {
   .part-nav-actions {
@@ -474,73 +560,73 @@ a.part-nav-btn.part-nav-index:hover {
     order: -1;
   }
 }
-/* PART-NAV-STYLES-END */
+/* CLASSICAL-THEME-OVERRIDE-END */
 </style>
 </head>
 <body data-mode="continuous" data-highlight="on">
-  <button id="btn-exit-immersive" class="immersive-fab" title="Show Header & Controls" aria-label="Show Header and Controls">☰</button>
+  <button id="btn-exit-immersive" class="immersive-fab" title="کنٹرولز دکھائیں" aria-label="کنٹرولز دکھائیں">☰</button>
 
   <header class="app-header">
     <div class="brand-group">
-      <button id="btn-toggle-sidebar" title="Toggle Navigation Sidebar" aria-label="Toggle Sidebar">☰</button>
+      <button id="btn-toggle-sidebar" title="فہرست پینل کھولیں/بند کریں" aria-label="فہرست پینل">☰</button>
       <div>
-        <h1 class="brand-title">تيسير مصطلح الحديث</h1>
-        <div class="brand-meta">32 page(s) · ~47 min read · Audio: 55.7 min</div>
+        <h1 class="brand-title">تيسير مصطلح الحديث — حصہ دوم</h1>
+        <div class="brand-meta">32 صفحات · ~47 منٹ مطالعہ · آڈیو: 55.7 منٹ</div>
       </div>
     </div>
     <div class="toolbar">
-      <select id="mode-select" aria-label="Reading Mode">
-        <option value="continuous">Continuous Mode</option>
-        <option value="single">Single Page Mode</option>
-        <option value="audio">Audio Focus Mode</option>
-        <option value="compare">Original & Text Compare</option>
+      <select id="mode-select" aria-label="طریقۂ مطالعہ">
+        <option value="continuous">مسلسل مطالعہ</option>
+        <option value="single">ایک صفحہ</option>
+        <option value="audio">صوتی توجہ</option>
+        <option value="compare">اصل اور متن موازنہ</option>
       </select>
-      <select id="theme-select" aria-label="Color Theme">
-        <option value="light">Light</option>
-        <option value="sepia">Sepia</option>
-        <option value="dark">Dark</option>
+      <select id="theme-select" aria-label="رنگ اور تھیم">
+        <option value="light">روشن (کلاسیکی)</option>
+        <option value="sepia">سیپیا (مخطوطہ)</option>
+        <option value="dark">تاریک (شب)</option>
       </select>
-      <button id="btn-bookmark" title="Bookmark Current Page">☆ Bookmark</button>
-      <button id="btn-settings" title="Typography & Sync Settings">⚙ Settings</button>
-      <button id="btn-fullscreen" title="Full Screen (Hide Header & Footer)">⛶</button>
+      <button id="btn-bookmark" title="موجودہ صفحہ بک مارک کریں">☆ بک مارک</button>
+      <button id="btn-settings" title="فونٹ اور آڈیو ترتیبات">⚙ ترتیبات</button>
+      <button id="btn-fullscreen" title="مکمل اسکرین">⛶</button>
     </div>
   </header>
 
   <div class="settings-drawer" id="settings-drawer">
-    <label class="setting-item">Font Size <input id="font-size-slider" type="range" min="18" max="46" value="28" /></label>
-    <label class="setting-item">Line Spacing <input id="line-height-slider" type="range" min="1.4" max="2.8" step="0.1" value="2.0" /></label>
-    <label class="setting-item"><input id="toggle-autoscroll" type="checkbox" checked /> Auto-Scroll</label>
-    <label class="setting-item"><input id="toggle-highlight" type="checkbox" checked /> Highlighting</label>
-    <label class="setting-item"><input id="toggle-taptoread" type="checkbox" /> Tap Text to Play Audio</label>
-    <label class="setting-item"><input id="toggle-footnotes" type="checkbox" /> Read Footnotes</label>
-    <label class="setting-item">Engine
+    <label class="setting-item">حجمِ خط <input id="font-size-slider" type="range" min="18" max="46" value="28" /></label>
+    <label class="setting-item">سطروں کا فاصلہ <input id="line-height-slider" type="range" min="1.4" max="2.8" step="0.1" value="2.0" /></label>
+    <label class="setting-item"><input id="toggle-autoscroll" type="checkbox" checked /> خودکار اسکرول</label>
+    <label class="setting-item"><input id="toggle-highlight" type="checkbox" checked /> ہائی لائٹ</label>
+    <label class="setting-item"><input id="toggle-taptoread" type="checkbox" /> متن پر کلک سے آواز</label>
+    <label class="setting-item"><input id="toggle-footnotes" type="checkbox" /> حواشی پڑھیں</label>
+    <label class="setting-item">آڈیو انجن
       <select id="engine-select">
-        <option value="auto">Auto (Embedded MP3 → Web Speech)</option>
-        <option value="embedded" selected>Embedded Audio Only</option>
-        <option value="webspeech">Browser Web Speech API (Word Sync)</option>
+        <option value="auto">خودکار (MP3 ← ویب آواز)</option>
+        <option value="embedded" selected>صرف شامل آڈیو</option>
+        <option value="webspeech">براؤزر ویب اسپیچ (لفظی ہم آہنگی)</option>
       </select>
     </label>
-    <label class="setting-item">Voice <select id="voice-select"><option value="">Default Browser Voice</option></select></label>
+    <label class="setting-item">آواز <select id="voice-select"><option value="">ڈیفالٹ براؤزر آواز</option></select></label>
   </div>
 
   <div class="progress-strip"><div class="progress-fill" id="progress-fill"></div></div>
 
   <div class="layout" id="app-layout">
     <aside class="sidebar">
-      <h3>Search Book</h3>
+      <h3>اس حصے میں تلاش کریں</h3>
       <div class="search-box">
-        <input id="search-input" type="search" placeholder="Search Arabic, Urdu, English..." aria-label="Search Book" />
-        <button id="btn-search-clear" title="Clear Search">✕</button>
+        <input id="search-input" type="search" placeholder="عربی، اردو یا انگریزی میں تلاش کریں..." aria-label="تلاش" />
+        <button id="btn-search-clear" title="تلاش صاف کریں">✕</button>
       </div>
       <ul class="search-results" id="search-results"></ul>
 
-      <h3>Table of Contents</h3>
+      <h3>فہرستِ ابواب</h3>
       <ul class="toc-list" id="toc-list"></ul>
 
-      <h3>Pages</h3>
+      <h3>صفحات</h3>
       <ul class="toc-list" id="page-nav-list"></ul>
 
-      <h3>Bookmarks</h3>
+      <h3>بک مارکس</h3>
       <ul class="bookmark-list" id="bookmark-list"></ul>
     </aside>
 
@@ -561,9 +647,9 @@ a.part-nav-btn.part-nav-index:hover {
         <p class="cover-author">الدكتور محمود الطحان</p>
         <p class="brand-meta">أستاذ الحديث بكلية الشريعة والدراسات الإسلامية — جامعة الكويت — الجزء الثاني (صفحات ٣٩ تا ٧٠)</p>
         <div class="cover-badges">
-          <span class="cover-badge">Pages: 32</span>
-          <span class="cover-badge">Est. Reading: 47 min</span>
-          <span class="cover-badge">Audio: 55.7 min</span>
+          <span class="cover-badge">صفحات: 32</span>
+          <span class="cover-badge">مطالعہ: ~47 منٹ</span>
+          <span class="cover-badge">آڈیو: 55.7 منٹ</span>
         </div>
       </section>
 
@@ -1608,7 +1694,7 @@ a.part-nav-btn.part-nav-index:hover {
         </article>
         
       </div>
-      <!-- PART-NAV-BOTTOM-START -->
+        <!-- PART-NAV-BOTTOM-START -->
       <nav class="part-nav-bar part-nav-bottom" dir="rtl" aria-label="حصوں کی نیویگیشن">
         <div class="part-nav-status">تيسير مصطلح الحديث — حصہ دوم (صفحات ٣٩ – ٧٠) · حصہ 2 از 6</div>
         <div class="part-nav-actions">
@@ -1621,19 +1707,19 @@ a.part-nav-btn.part-nav-index:hover {
     </main>
   </div>
 
-  <footer class="audio-dock" aria-label="Audio Playback Controls">
+  <footer class="audio-dock" aria-label="آڈیو کنٹرولز">
     <div class="audio-controls">
-      <button id="btn-prev-page" title="Previous Page">⏮ Page</button>
-      <button id="btn-prev-sent" title="Previous Sentence">⏪</button>
-      <button id="btn-play" class="primary" title="Play / Resume">▶ Play</button>
-      <button id="btn-pause" title="Pause">⏸</button>
-      <button id="btn-stop" title="Stop">⏹</button>
-      <button id="btn-next-sent" title="Next Sentence">⏩</button>
-      <button id="btn-next-page" title="Next Page">Page ⏭</button>
+      <button id="btn-prev-page" title="پچھلا صفحہ">⏮ صفحہ</button>
+      <button id="btn-prev-sent" title="پچھلا جملہ">⏪</button>
+      <button id="btn-play" class="primary" title="چلائیں / جاری رکھیں">▶ چلائیں</button>
+      <button id="btn-pause" title="توقف">⏸</button>
+      <button id="btn-stop" title="بند کریں">⏹</button>
+      <button id="btn-next-sent" title="اگلا جملہ">⏩</button>
+      <button id="btn-next-page" title="اگلا صفحہ">صفحہ ⏭</button>
     </div>
     <div class="audio-settings">
-      <span class="sync-pill" id="sync-status-pill">Ready</span>
-      <label>Speed
+      <span class="sync-pill" id="sync-status-pill">تیار</span>
+      <label>رفتار
         <select id="speed-select">
           <option value="0.75">0.75x</option>
           <option value="0.9">0.9x</option>
@@ -1643,7 +1729,7 @@ a.part-nav-btn.part-nav-index:hover {
           <option value="1.5">1.5x</option>
         </select>
       </label>
-      <label>Vol <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="1" style="width:70px" /></label>
+      <label>آواز <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="1" style="width:70px" /></label>
     </div>
   </footer>
 
@@ -1656,6 +1742,9 @@ a.part-nav-btn.part-nav-index:hover {
   const pages = bookData.pages || [];
   const chapters = bookData.chapters || [];
   const bookKey = "iiab_state_" + (bookData.manifest?.book_title || "default");
+  const partKey = "iiab_part_" + (bookData.manifest?.book_title || "default") + "_" + (pages[0]?.page_id || "taysir_al_mustalah_part2_p39_70.html");
+  const currentFile = "taysir_al_mustalah_part2_p39_70.html";
+  const currentPartLabel = "حصہ دوم";
 
   const audioEl = document.getElementById("native-audio");
   const syncPill = document.getElementById("sync-status-pill");
@@ -1675,22 +1764,39 @@ a.part-nav-btn.part-nav-index:hover {
     immersive: false,
     mode: "continuous",
     theme: "light",
+    fontSize: 28,
+    lineHeight: 2.0,
     bookmarks: [],
   };
 
   function loadSavedState() {
     try {
-      const saved = JSON.parse(localStorage.getItem(bookKey) || "{}");
-      Object.assign(state, saved);
-      if (state.currentPageIdx >= pages.length) state.currentPageIdx = 0;
+      const shared = JSON.parse(localStorage.getItem(bookKey) || "{}");
+      const partSaved = JSON.parse(localStorage.getItem(partKey) || "{}");
+      if (shared.speed !== undefined) state.speed = shared.speed;
+      if (shared.volume !== undefined) state.volume = shared.volume;
+      if (shared.autoScroll !== undefined) state.autoScroll = shared.autoScroll;
+      if (shared.highlight !== undefined) state.highlight = shared.highlight;
+      if (shared.tapToRead !== undefined) state.tapToRead = shared.tapToRead;
+      if (shared.readFootnotes !== undefined) state.readFootnotes = shared.readFootnotes;
+      if (shared.mode !== undefined) state.mode = shared.mode;
+      if (shared.theme !== undefined) state.theme = shared.theme;
+      if (shared.fontSize !== undefined) state.fontSize = shared.fontSize;
+      if (shared.lineHeight !== undefined) state.lineHeight = shared.lineHeight;
+
+      if (typeof partSaved.currentPageIdx === "number") state.currentPageIdx = partSaved.currentPageIdx;
+      if (typeof partSaved.currentSegIdx === "number") state.currentSegIdx = partSaved.currentSegIdx;
+      if (Array.isArray(partSaved.bookmarks)) state.bookmarks = partSaved.bookmarks;
+
+      if (state.currentPageIdx < 0 || state.currentPageIdx >= pages.length) state.currentPageIdx = 0;
     } catch (_) {}
   }
 
   function saveState() {
     try {
-      localStorage.setItem(bookKey, JSON.stringify({
-        currentPageIdx: state.currentPageIdx,
-        currentSegIdx: state.currentSegIdx,
+      const existing = JSON.parse(localStorage.getItem(bookKey) || "{}");
+      const curPage = pages[state.currentPageIdx] || {};
+      localStorage.setItem(bookKey, JSON.stringify(Object.assign(existing, {
         speed: state.speed,
         volume: state.volume,
         autoScroll: state.autoScroll,
@@ -1699,7 +1805,23 @@ a.part-nav-btn.part-nav-index:hover {
         readFootnotes: state.readFootnotes,
         mode: state.mode,
         theme: state.theme,
-        bookmarks: state.bookmarks,
+        fontSize: state.fontSize,
+        lineHeight: state.lineHeight,
+        lastRead: {
+          file: currentFile,
+          partLabel: currentPartLabel,
+          pageId: curPage.page_id || "",
+          printedPage: curPage.printed_page || curPage.digital_page || "",
+          chapterTitle: curPage.chapter_title || currentPartLabel,
+          pageIdx: state.currentPageIdx,
+          updatedAt: Date.now()
+        }
+      })));
+
+      localStorage.setItem(partKey, JSON.stringify({
+        currentPageIdx: state.currentPageIdx,
+        currentSegIdx: state.currentSegIdx,
+        bookmarks: state.bookmarks
       }));
     } catch (_) {}
   }
@@ -1799,7 +1921,7 @@ a.part-nav-btn.part-nav-index:hover {
     audioEl.currentTime = 0;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     clearHighlights();
-    syncPill.textContent = "Stopped";
+    syncPill.textContent = "بند";
   }
 
   function chooseEngineForPage(page) {
@@ -1811,7 +1933,7 @@ a.part-nav-btn.part-nav-index:hover {
 
   function playEmbeddedAudio(page, startSegIdx) {
     if (!page.audio_src) {
-      syncPill.textContent = "No embedded audio on this page";
+      syncPill.textContent = "اس صفحے کی آڈیو موجود نہیں";
       return;
     }
     if (audioEl.src !== page.audio_src) {
@@ -1825,9 +1947,9 @@ a.part-nav-btn.part-nav-index:hover {
       audioEl.currentTime = segs[startSegIdx].start_sec || 0;
     }
     state.isPlaying = true;
-    syncPill.textContent = "Embedded MP3 · " + (page.sync_level || "Sentence Sync");
+    syncPill.textContent = "شامل آڈیو · جملہ ہم آہنگی";
     audioEl.play().catch(() => {
-      syncPill.textContent = "Click Play to start audio";
+      syncPill.textContent = "آواز کے لیے چلائیں دبائیں";
     });
   }
 
@@ -1849,13 +1971,13 @@ a.part-nav-btn.part-nav-index:hover {
     } else {
       state.isPlaying = false;
       clearHighlights();
-      syncPill.textContent = "Finished Book";
+      syncPill.textContent = "یہ حصہ مکمل ہو گیا";
     }
   });
 
   function playWebSpeech(page, startSegIdx) {
     if (!("speechSynthesis" in window)) {
-      syncPill.textContent = "Web Speech API unsupported";
+      syncPill.textContent = "ویب اسپیچ دستیاب نہیں";
       return;
     }
     window.speechSynthesis.cancel();
@@ -1873,7 +1995,7 @@ a.part-nav-btn.part-nav-index:hover {
         } else {
           state.isPlaying = false;
           clearHighlights();
-          syncPill.textContent = "Finished Book";
+          syncPill.textContent = "یہ حصہ مکمل ہو گیا";
         }
         return;
       }
@@ -1892,7 +2014,7 @@ a.part-nav-btn.part-nav-index:hover {
       }
 
       highlightSegment(seg.segment_id, -1);
-      syncPill.textContent = "Web Speech API · Sentence/Word Sync";
+      syncPill.textContent = "ویب اسپیچ · جملہ ہم آہنگی";
 
       const words = seg.text.split(/\s+/);
       utt.onboundary = (ev) => {
@@ -1906,7 +2028,7 @@ a.part-nav-btn.part-nav-index:hover {
             }
             acc += words[i].length + 1;
           }
-          syncPill.textContent = "Web Speech API · Level A Word Sync";
+          syncPill.textContent = "ویب اسپیچ · لفظی ہم آہنگی";
           highlightSegment(seg.segment_id, found);
         }
       };
@@ -1932,7 +2054,7 @@ a.part-nav-btn.part-nav-index:hover {
       audioEl.pause();
       playWebSpeech(page, state.currentSegIdx);
     } else {
-      syncPill.textContent = "No embedded audio on this page";
+      syncPill.textContent = "اس صفحے کی آڈیو موجود نہیں";
     }
     saveState();
   }
@@ -1940,7 +2062,9 @@ a.part-nav-btn.part-nav-index:hover {
   function populateNavigation() {
     const tocList = document.getElementById("toc-list");
     tocList.innerHTML = "";
+    const pageIdSet = new Set(pages.map((p) => p.page_id));
     chapters.forEach((ch) => {
+      if (!pageIdSet.has(ch.start_page_id)) return;
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.textContent = `${ch.title} (ص ${ch.start_printed_page || ch.start_digital_page})`;
@@ -1957,7 +2081,7 @@ a.part-nav-btn.part-nav-index:hover {
     pages.forEach((p, idx) => {
       const li = document.createElement("li");
       const btn = document.createElement("button");
-      btn.textContent = `Page ${p.digital_page} (Printed: ${p.printed_page || p.digital_page})`;
+      btn.textContent = `صفحہ ${p.printed_page || p.digital_page}`;
       btn.onclick = () => goToPage(idx);
       li.appendChild(btn);
       pageList.appendChild(li);
@@ -1970,7 +2094,7 @@ a.part-nav-btn.part-nav-index:hover {
     if (!state.bookmarks.length) {
       const li = document.createElement("li");
       li.className = "brand-meta";
-      li.textContent = "No bookmarks yet.";
+      li.textContent = "ابھی کوئی بک مارک نہیں ہے۔";
       list.appendChild(li);
       return;
     }
@@ -1979,7 +2103,7 @@ a.part-nav-btn.part-nav-index:hover {
       if (!p) return;
       const li = document.createElement("li");
       const btn = document.createElement("button");
-      btn.textContent = `★ Page ${p.digital_page} (Printed: ${p.printed_page || p.digital_page})`;
+      btn.textContent = `★ صفحہ ${p.printed_page || p.digital_page}`;
       btn.onclick = () => goToPage(bIdx);
       li.appendChild(btn);
       list.appendChild(li);
@@ -2016,7 +2140,7 @@ a.part-nav-btn.part-nav-index:hover {
     if (count === 0) {
       const li = document.createElement("li");
       li.className = "brand-meta";
-      li.textContent = "No matches found.";
+      li.textContent = "کوئی نتیجہ نہیں ملا۔";
       resultsEl.appendChild(li);
     }
   }
@@ -2026,7 +2150,7 @@ a.part-nav-btn.part-nav-index:hover {
     const sel = document.getElementById("voice-select");
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return;
-    sel.innerHTML = '<option value="">Default Browser Voice</option>';
+    sel.innerHTML = '<option value="">ڈیفالٹ براؤزر آواز</option>';
     voices.forEach((v) => {
       const opt = document.createElement("option");
       opt.value = v.name;
@@ -2042,7 +2166,6 @@ a.part-nav-btn.part-nav-index:hover {
     setTimeout(() => el.classList.remove("fn-flash"), 1600);
   }
 
-  // Click handling: footnote jump, back-to-text jump, and optional Tap-to-Read (OFF by default)
   document.addEventListener("click", (ev) => {
     const fnRef = ev.target.closest(".fn-ref");
     if (fnRef) {
@@ -2081,7 +2204,6 @@ a.part-nav-btn.part-nav-index:hover {
     startPlayback();
   });
 
-  // Wire UI controls
   document.getElementById("btn-toggle-sidebar").onclick = () => {
     document.getElementById("app-layout").classList.toggle("sidebar-hidden");
   };
@@ -2090,12 +2212,6 @@ a.part-nav-btn.part-nav-index:hover {
   };
   document.getElementById("btn-fullscreen").onclick = () => setImmersive(!state.immersive);
   document.getElementById("btn-exit-immersive").onclick = () => setImmersive(false);
-
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && state.immersive) {
-      // Allow user to stay in immersive CSS mode or exit cleanly via button/Esc
-    }
-  });
 
   document.getElementById("theme-select").onchange = (e) => {
     state.theme = e.target.value;
@@ -2108,10 +2224,14 @@ a.part-nav-btn.part-nav-index:hover {
     saveState();
   };
   document.getElementById("font-size-slider").oninput = (e) => {
-    document.documentElement.style.setProperty("--font-size", e.target.value + "px");
+    state.fontSize = Number(e.target.value);
+    document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+    saveState();
   };
   document.getElementById("line-height-slider").oninput = (e) => {
-    document.documentElement.style.setProperty("--line-height", e.target.value);
+    state.lineHeight = Number(e.target.value);
+    document.documentElement.style.setProperty("--line-height", String(state.lineHeight));
+    saveState();
   };
   document.getElementById("toggle-autoscroll").onchange = (e) => {
     state.autoScroll = e.target.checked;
@@ -2155,11 +2275,26 @@ a.part-nav-btn.part-nav-index:hover {
     runSearch("");
   };
 
+  function togglePlayPause() {
+    if (state.isPlaying) {
+      state.isPlaying = false;
+      audioEl.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.pause();
+      syncPill.textContent = "توقف";
+    } else if (audioEl.paused && audioEl.currentTime > 0 && chooseEngineForPage(pages[state.currentPageIdx]) === "embedded") {
+      audioEl.play();
+      state.isPlaying = true;
+      syncPill.textContent = "جاری";
+    } else {
+      startPlayback();
+    }
+  }
+
   document.getElementById("btn-play").onclick = () => {
     if (audioEl.paused && audioEl.currentTime > 0 && chooseEngineForPage(pages[state.currentPageIdx]) === "embedded") {
       audioEl.play();
       state.isPlaying = true;
-      syncPill.textContent = "Resumed";
+      syncPill.textContent = "جاری";
     } else {
       startPlayback();
     }
@@ -2168,7 +2303,7 @@ a.part-nav-btn.part-nav-index:hover {
     state.isPlaying = false;
     audioEl.pause();
     if ("speechSynthesis" in window) window.speechSynthesis.pause();
-    syncPill.textContent = "Paused";
+    syncPill.textContent = "توقف";
   };
   document.getElementById("btn-stop").onclick = stopPlayback;
   document.getElementById("btn-prev-page").onclick = () => {
@@ -2188,21 +2323,61 @@ a.part-nav-btn.part-nav-index:hover {
     startPlayback();
   };
 
+  document.addEventListener("keydown", (ev) => {
+    const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (ev.code === "Space") {
+      ev.preventDefault();
+      togglePlayPause();
+    }
+  });
+
   // Init
   loadSavedState();
+
+  // Deep-link support (?page=page_XXXX or #page-page_XXXX)
+  let deepLinkIdx = -1;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    let targetPid = params.get("page");
+    if (!targetPid && window.location.hash && window.location.hash.startsWith("#page-")) {
+      targetPid = window.location.hash.replace("#page-", "");
+    }
+    if (targetPid) {
+      deepLinkIdx = pages.findIndex((p) => p.page_id === targetPid);
+      if (deepLinkIdx >= 0) {
+        state.currentPageIdx = deepLinkIdx;
+        state.currentSegIdx = 0;
+      }
+    }
+  } catch (_) {}
+
   document.documentElement.setAttribute("data-theme", state.theme);
   document.getElementById("theme-select").value = state.theme;
   document.getElementById("mode-select").value = state.mode;
   document.getElementById("speed-select").value = String(state.speed);
   document.getElementById("volume-slider").value = String(state.volume);
+  document.getElementById("font-size-slider").value = String(state.fontSize);
+  document.getElementById("line-height-slider").value = String(state.lineHeight);
+  document.documentElement.style.setProperty("--font-size", state.fontSize + "px");
+  document.documentElement.style.setProperty("--line-height", String(state.lineHeight));
+  document.getElementById("toggle-autoscroll").checked = Boolean(state.autoScroll);
+  document.getElementById("toggle-highlight").checked = Boolean(state.highlight);
+  document.body.setAttribute("data-highlight", state.highlight ? "on" : "off");
   document.getElementById("toggle-taptoread").checked = Boolean(state.tapToRead);
-  // Collapse sidebar by default on narrow mobile screens for clean reading
+  document.getElementById("toggle-footnotes").checked = Boolean(state.readFootnotes);
+
   if (window.innerWidth <= 820) {
     document.getElementById("app-layout").classList.add("sidebar-hidden");
   }
   populateNavigation();
   renderBookmarks();
   applyMode();
+  saveState();
+  if (deepLinkIdx >= 0) {
+    const el = document.getElementById("page-" + pages[deepLinkIdx].page_id);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  }
   populateVoices();
   if ("speechSynthesis" in window) {
     window.speechSynthesis.onvoiceschanged = populateVoices;

@@ -8,45 +8,51 @@
     @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
     :root {
-      --bg: #f8f6f1;
-      --surface: #ffffff;
-      --surface-alt: #f1ede4;
-      --text: #1c1917;
-      --text-muted: #57534e;
-      --accent: #0f766e;
-      --accent-hover: #0d625b;
-      --accent-soft: rgba(15, 118, 110, 0.12);
-      --border: #e5dfd3;
-      --shadow: 0 8px 28px rgba(28, 25, 23, 0.06);
+      --bg: #f6f1e4;
+      --surface: #fffdf8;
+      --surface-alt: #efe7d4;
+      --text: #1f1a14;
+      --text-muted: #5c5144;
+      --accent: #0f5132;
+      --accent-hover: #0b3d26;
+      --accent-soft: rgba(15, 81, 50, 0.11);
+      --gold: #b08427;
+      --gold-soft: rgba(176, 132, 39, 0.14);
+      --border: #dfd3b8;
+      --shadow: 0 10px 30px rgba(31, 26, 20, 0.08);
       --font-ar: 'Amiri', 'Lateef', 'Noto Naskh Arabic', serif;
-      --font-ur: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Inter', sans-serif;
+      --font-ur: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', sans-serif;
       --font-ui: 'Noto Naskh Arabic', 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    [data-theme="dark"] {
-      --bg: #121417;
-      --surface: #1b1f24;
-      --surface-alt: #242a31;
-      --text: #eceff4;
-      --text-muted: #9aa5b1;
-      --accent: #2dd4bf;
-      --accent-hover: #14b8a6;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --border: #2e3640;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    [data-theme="sepia"] {
+      --bg: #efe3c8;
+      --surface: #f9f1de;
+      --surface-alt: #e6d5b2;
+      --text: #362819;
+      --text-muted: #6c5840;
+      --accent: #7c2d12;
+      --accent-hover: #5c200d;
+      --accent-soft: rgba(124, 45, 18, 0.12);
+      --gold: #a16207;
+      --gold-soft: rgba(161, 98, 7, 0.15);
+      --border: #d5c198;
+      --shadow: 0 10px 30px rgba(54, 40, 25, 0.10);
     }
 
-    [data-theme="sepia"] {
-      --bg: #f4ecd8;
-      --surface: #fbf6e9;
-      --surface-alt: #ede1c6;
-      --text: #3b2f23;
-      --text-muted: #6f5d4b;
-      --accent: #9a3412;
-      --accent-hover: #7c2d12;
-      --accent-soft: rgba(154, 52, 18, 0.12);
-      --border: #dfd0b0;
-      --shadow: 0 8px 28px rgba(59, 47, 35, 0.08);
+    [data-theme="dark"] {
+      --bg: #0f1412;
+      --surface: #161e1b;
+      --surface-alt: #1f2a26;
+      --text: #edeae0;
+      --text-muted: #a3b1aa;
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --border: #2a3832;
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
@@ -54,6 +60,8 @@
     body {
       margin: 0;
       background: var(--bg);
+      background-image: radial-gradient(circle at 18% 12%, var(--gold-soft), transparent 42%),
+                        radial-gradient(circle at 82% 85%, var(--accent-soft), transparent 45%);
       color: var(--text);
       font-family: var(--font-ui);
       line-height: 1.75;
@@ -63,41 +71,45 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1.25rem;
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
 
     .topbar-brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       font-weight: 700;
       font-size: 1.05rem;
     }
 
-    .topbar-brand .book-icon {
-      width: 34px;
-      height: 34px;
+    .topbar-emblem {
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fef3c7;
+      border: 1px solid var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-family: var(--font-ar);
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
@@ -105,68 +117,169 @@
       background: var(--surface-alt);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 0.35rem 0.75rem;
       font-family: var(--font-ui);
       font-size: 0.85rem;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .theme-btn:hover,
     .theme-btn.active {
-      border-color: var(--accent);
+      border-color: var(--gold);
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 1.75rem 1.15rem 3.5rem;
+      padding: 1.75rem 1.15rem 3.75rem;
     }
 
-    .hero {
+    /* Classical Manuscript Hero */
+    .hero-frame {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--gold);
       border-radius: 22px;
-      padding: 2.5rem 1.75rem 2.25rem;
-      text-align: center;
+      padding: 0.55rem;
       box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-inner {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
       position: relative;
       overflow: hidden;
-      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .hero::before {
+    .corner-ornament {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      color: var(--gold);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .corner-tr { top: 10px; right: 10px; }
+    .corner-tl { top: 10px; left: 10px; transform: scaleX(-1); }
+    .corner-br { bottom: 10px; right: 10px; transform: scaleY(-1); }
+    .corner-bl { bottom: 10px; left: 10px; transform: scale(-1, -1); }
+
+    /* 3D Classical Book Cover */
+    .book-mockup-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-mockup {
+      width: 220px;
+      min-height: 300px;
+      border-radius: 6px 16px 16px 6px;
+      background: linear-gradient(145deg, #0f5132 0%, #093320 65%, #072718 100%);
+      color: #fdf6e3;
+      padding: 1.15rem;
+      position: relative;
+      box-shadow: -8px 12px 24px rgba(0, 0, 0, 0.28), inset -6px 0 12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 1px solid #c59b27;
+    }
+
+    .book-mockup::before {
       content: "";
       position: absolute;
-      inset-inline: 0;
       top: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--accent), transparent 50%, var(--accent));
-      opacity: 0.85;
+      bottom: 0;
+      right: 11px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(229, 193, 88, 0.75), transparent);
+    }
+
+    .book-mockup-inner {
+      border: 1.5px solid rgba(229, 193, 88, 0.75);
+      border-radius: 8px;
+      padding: 1.1rem 0.85rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at center, rgba(229, 193, 88, 0.08), transparent 70%);
+    }
+
+    .mockup-bismillah {
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      color: #f3d778;
+      letter-spacing: 0.02em;
+    }
+
+    .mockup-title {
+      font-family: var(--font-ar);
+      font-size: 1.85rem;
+      line-height: 1.35;
+      font-weight: 700;
+      color: #fffbeb;
+      margin: 0.65rem 0 0.35rem;
+    }
+
+    .mockup-divider {
+      height: 1px;
+      width: 65%;
+      margin: 0.35rem auto;
+      background: linear-gradient(90deg, transparent, #e5c158, transparent);
+    }
+
+    .mockup-author {
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      color: #fde68a;
+      margin: 0.25rem 0;
+    }
+
+    .mockup-footer {
+      font-size: 0.76rem;
+      color: rgba(253, 246, 227, 0.8);
+      border-top: 1px dashed rgba(229, 193, 88, 0.45);
+      padding-top: 0.5rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-kicker {
-      display: inline-block;
-      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-soft);
       color: var(--accent);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 0.2rem 0.95rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.85rem;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
     }
 
-    .hero h1 {
+    .hero-content h1 {
       font-family: var(--font-ar);
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.3;
-      margin: 0 0 0.45rem;
-      color: var(--text);
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      line-height: 1.28;
+      margin: 0 0 0.35rem;
     }
 
     .hero-author {
@@ -174,39 +287,36 @@
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--accent);
-      margin: 0 0 0.25rem;
+      margin: 0 0 0.2rem;
     }
 
     .hero-subtitle {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin: 0 auto 1.4rem;
-      max-width: 680px;
+      font-size: 0.96rem;
+      margin: 0 0 1.15rem;
     }
 
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-bottom: 1.65rem;
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
     }
 
     .stat-pill {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.35rem 0.95rem;
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 500;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .hero-cta-row {
       display: flex;
-      justify-content: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
     }
 
     .cta-primary {
@@ -215,22 +325,17 @@
       gap: 0.5rem;
       background: var(--accent);
       color: #ffffff;
+      border: 1px solid var(--gold);
       text-decoration: none;
-      padding: 0.7rem 1.55rem;
-      border-radius: 12px;
+      padding: 0.68rem 1.45rem;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    [data-theme="dark"] .cta-primary {
-      color: #0b1315;
-    }
-
-    .cta-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
+    [data-theme="dark"] .cta-primary { color: #0b1310; }
+    .cta-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
     .cta-secondary {
       display: inline-flex;
@@ -240,18 +345,169 @@
       color: var(--text);
       border: 1px solid var(--border);
       text-decoration: none;
-      padding: 0.7rem 1.3rem;
-      border-radius: 12px;
+      padding: 0.68rem 1.25rem;
+      border-radius: 11px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
+      transition: border-color 0.15s ease;
+    }
+    .cta-secondary:hover { border-color: var(--gold); color: var(--accent); }
+
+    /* Resume Last Reading Banner */
+    .resume-banner {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.6rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .resume-banner.visible { display: flex; }
+    .resume-info { display: flex; flex-direction: column; gap: 0.15rem; }
+    .resume-kicker { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+    .resume-title { font-family: var(--font-ar); font-size: 1.2rem; font-weight: 700; }
+    .resume-meta { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Global Search & Quick Topics Panel */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .search-panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-panel-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .search-panel-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .global-search-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .global-search-bar input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.95rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      outline: none;
       transition: border-color 0.15s ease;
     }
 
-    .cta-secondary:hover {
+    .global-search-bar input:focus {
       border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .clear-search-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0 0.95rem;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-weight: 600;
+    }
+    .clear-search-btn:hover { border-color: var(--gold); }
+
+    .quick-topics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .quick-label {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-inline-end: 0.25rem;
+    }
+
+    .topic-chip {
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.18rem 0.68rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .topic-chip:hover {
+      border-color: var(--gold);
+      background: var(--accent-soft);
       color: var(--accent);
     }
 
+    .global-search-results {
+      margin-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      display: none;
+    }
+    .global-search-results.open { display: block; }
+
+    .search-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.55rem;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .search-hit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .search-hit:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .search-hit-title { font-family: var(--font-ar); font-size: 1.05rem; font-weight: 700; }
+    .search-hit-meta { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+
+    /* Parts Section */
     .section-header {
       display: flex;
       align-items: center;
@@ -260,50 +516,65 @@
       margin-bottom: 1.15rem;
       flex-wrap: wrap;
     }
-
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .section-header p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+    .section-header h2 { margin: 0; font-size: 1.45rem; font-weight: 700; }
+    .section-header p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 
     .parts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.25rem;
     }
 
     .part-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
       border-radius: 16px;
       padding: 1.25rem 1.3rem;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
     .part-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
+      border-top-color: var(--gold);
       box-shadow: var(--shadow);
     }
 
     .part-badge-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .part-medallion {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fef3c7;
+      border: 2px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ar);
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .part-medallion { color: #0b1310; }
+
+    .part-badge-labels {
+      display: flex;
       flex-wrap: wrap;
-      margin-bottom: 0.45rem;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .part-number-badge {
@@ -311,7 +582,7 @@
       color: var(--accent);
       font-weight: 700;
       font-size: 0.82rem;
-      padding: 0.2rem 0.65rem;
+      padding: 0.18rem 0.65rem;
       border-radius: 8px;
     }
 
@@ -325,20 +596,13 @@
     }
 
     .part-title {
-      margin: 0 0 0.35rem;
+      margin: 0 0 0.3rem;
       font-family: var(--font-ar);
-      font-size: 1.45rem;
-      line-height: 1.45;
+      font-size: 1.48rem;
+      line-height: 1.42;
     }
-
-    .part-title a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .part-title a:hover {
-      color: var(--accent);
-    }
+    .part-title a { color: var(--text); text-decoration: none; }
+    .part-title a:hover { color: var(--accent); }
 
     .part-preview {
       margin: 0;
@@ -369,7 +633,6 @@
       padding: 0.55rem 0.8rem;
       font-size: 0.86rem;
     }
-
     .part-chapters-details summary {
       cursor: pointer;
       font-weight: 600;
@@ -379,40 +642,35 @@
 
     .part-chapters-list {
       list-style: none;
-      margin: 0.6rem 0 0.2rem;
+      margin: 0.55rem 0 0.15rem;
       padding: 0.45rem 0 0;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
-      max-height: 220px;
+      gap: 0.25rem;
+      max-height: 230px;
       overflow-y: auto;
     }
 
-    .part-chapters-list li {
+    .ch-link {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 0.6rem;
-      font-size: 0.84rem;
-    }
-
-    .ch-title {
-      font-family: var(--font-ar);
-      font-size: 0.98rem;
+      text-decoration: none;
       color: var(--text);
+      padding: 0.25rem 0.45rem;
+      border-radius: 7px;
+      transition: background 0.12s ease;
     }
+    .ch-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ch-title { font-family: var(--font-ar); font-size: 1rem; }
+    .ch-page { color: var(--text-muted); font-size: 0.78rem; white-space: nowrap; }
 
-    .ch-page {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    .part-card-actions {
-      margin-top: auto;
-      padding-top: 0.25rem;
-    }
+    .part-card-actions { margin-top: auto; padding-top: 0.25rem; }
 
     .read-btn {
       display: flex;
@@ -420,24 +678,19 @@
       justify-content: space-between;
       background: var(--accent);
       color: #ffffff;
+      border: 1px solid var(--gold);
       text-decoration: none;
       padding: 0.62rem 1rem;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       transition: background 0.15s ease;
     }
-
-    [data-theme="dark"] .read-btn {
-      color: #0b1315;
-    }
-
-    .read-btn:hover {
-      background: var(--accent-hover);
-    }
+    [data-theme="dark"] .read-btn { color: #0b1310; }
+    .read-btn:hover { background: var(--accent-hover); }
 
     .footer-note {
-      margin-top: 2.5rem;
+      margin-top: 2.75rem;
       padding-top: 1.25rem;
       border-top: 1px solid var(--border);
       text-align: center;
@@ -445,8 +698,14 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 640px) {
-      .hero { padding: 1.75rem 1.1rem 1.5rem; }
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.5rem 1.15rem;
+      }
+      .hero-stats, .hero-cta-row { justify-content: center; }
+      .book-mockup { width: 195px; min-height: 255px; }
       .parts-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -454,31 +713,110 @@
 <body>
   <header class="topbar">
     <div class="topbar-brand">
-      <span class="book-icon" aria-hidden="true">📖</span>
-      <span>تيسير مصطلح الحديث — فہرستِ کتاب</span>
+      <span class="topbar-emblem" aria-hidden="true">ت</span>
+      <span>تيسير مصطلح الحديث — المكتبة التفاعلية</span>
     </div>
     <div class="topbar-controls" role="group" aria-label="رنگ اور تھیم">
-      <button type="button" class="theme-btn" data-theme-choice="light">☀️ روشن</button>
-      <button type="button" class="theme-btn" data-theme-choice="sepia">📜 سیپیا</button>
-      <button type="button" class="theme-btn" data-theme-choice="dark">🌙 تاریک</button>
+      <button type="button" class="theme-btn" data-theme-choice="light">☀️ کلاسیکی</button>
+      <button type="button" class="theme-btn" data-theme-choice="sepia">📜 مخطوطہ</button>
+      <button type="button" class="theme-btn" data-theme-choice="dark">🌙 شب</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-kicker">انٹرایکٹو آڈیو کتاب · Interactive Audiobook</div>
-      <h1>تيسير مصطلح الحديث</h1>
-      <p class="hero-author">الدكتور محمود الطحان</p>
-      <p class="hero-subtitle">أستاذ الحديث بكلية الشريعة والدراسات الإسلامية — جامعة الكويت</p>
-      <div class="hero-stats">
-        <span class="stat-pill">📚 6 حصے (مکمل کتاب)</span>
-        <span class="stat-pill">📄 183 صفحات (١ تا ١٨٣)</span>
-        <span class="stat-pill">📝 39,617 الفاظ</span>
-        <span class="stat-pill">🎧 تقریباً 5 گھنٹے 18 منٹ آڈیو</span>
+    <section class="hero-frame">
+      <div class="hero-inner">
+        <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M4 4H46C34 4 28 12 28 24V46C16 46 4 36 4 20V4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12H36M12 12V36M12 12L26 26" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/>
+        </svg>
+
+        <div class="book-mockup-wrap">
+          <div class="book-mockup">
+            <div class="book-mockup-inner">
+              <div class="mockup-bismillah">﷽</div>
+              <div>
+                <div class="mockup-title">تيسير<br/>مصطلح الحديث</div>
+                <div class="mockup-divider"></div>
+                <div class="mockup-author">الدكتور محمود الطحان</div>
+              </div>
+              <div class="mockup-footer">النسخة الصوتية التفاعلية الكاملة<br/>٦ أجزاء · ١٨٣ صفحة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-kicker">✦ کلاسیکی انٹرایکٹو آڈیو کتاب · Interactive Audiobook ✦</div>
+          <h1>تيسير مصطلح الحديث</h1>
+          <p class="hero-author">تأليف: الدكتور محمود الطحان</p>
+          <p class="hero-subtitle">أستاذ الحديث بكلية الشريعة والدراسات الإسلامية — جامعة الكويت</p>
+          <div class="hero-stats">
+            <span class="stat-pill">📚 6 حصے (مکمل کتاب)</span>
+            <span class="stat-pill">📄 183 صفحات (١ – ١٨٣)</span>
+            <span class="stat-pill">📑 101 ابواب و مباحث</span>
+            <span class="stat-pill">📝 39,617 الفاظ</span>
+            <span class="stat-pill">🎧 5 گھنٹے 18 منٹ آڈیو</span>
+          </div>
+          <div class="hero-cta-row">
+            <a class="cta-primary" href="taysir_al_mustalah_part1_p1_38.html">📖 شروع سے مطالعہ کریں (حصہ اول) ←</a>
+            <a class="cta-secondary" href="#parts-list">تمام حصوں کی فہرست ↓</a>
+          </div>
+        </div>
       </div>
-      <div class="hero-cta-row">
-        <a class="cta-primary" href="taysir_al_mustalah_part1_p1_38.html">📖 شروع سے مطالعہ کریں (حصہ اول) ←</a>
-        <a class="cta-secondary" href="#parts-list">تمام حصوں کی فہرست دیکھیں ↓</a>
+    </section>
+
+    <section id="resume-banner" class="resume-banner" aria-label="آخری مطالعہ جاری رکھیں">
+      <div class="resume-info">
+        <span class="resume-kicker">🔖 جہاں آپ نے مطالعہ چھوڑا تھا</span>
+        <span class="resume-title" id="resume-title">تيسير مصطلح الحديث</span>
+        <span class="resume-meta" id="resume-meta"></span>
+      </div>
+      <a class="cta-primary" id="resume-link" href="taysir_al_mustalah_part1_p1_38.html">مطالعہ جاری رکھیں ←</a>
+    </section>
+
+    <section class="search-panel" aria-label="پوری کتاب کی فہرست میں تلاش">
+      <div class="search-panel-header">
+        <h2>🔍 پوری کتاب کے ابواب میں تلاش کریں</h2>
+        <span>تمام 6 حصوں اور 101 عنوانات میں فوری تلاش</span>
+      </div>
+      <div class="global-search-bar">
+        <input id="global-search-input" type="search" placeholder="کسی باب یا موضوع کا نام لکھیں (مثلاً: الصحيح، المدلس، الجرح، المعلل)..." aria-label="ابواب میں تلاش" />
+        <button type="button" id="btn-clear-global-search" class="clear-search-btn">صاف کریں</button>
+      </div>
+      <div class="quick-topics-row">
+        <span class="quick-label">اہم مباحث:</span>
+        <a class="topic-chip" href="taysir_al_mustalah_part1_p1_38.html?page=page_0009">المقدمة</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part1_p1_38.html?page=page_0019">الباب الأول: الخبر</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part1_p1_38.html?page=page_0031">الصحيح</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part2_p39_70.html?page=page_0039">الحسن</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part2_p39_70.html?page=page_0051">الضعيف</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part2_p39_70.html?page=page_0061">المدلّس</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part2_p39_70.html?page=page_0070">الموضوع</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part3_p71_100.html?page=page_0090">الشاذ والمحفوظ</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part4_p101_130.html?page=page_0109">الجرح والتعديل</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part4_p101_130.html?page=page_0123">طرق التحمل</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part5_p131_158.html?page=page_0141">لطائف الإسناد</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part5_p131_158.html?page=page_0152">معرفة الرواة</a>
+          <a class="topic-chip" href="taysir_al_mustalah_part6_p159_183.html?page=page_0177">المصادر والمراجع</a>
+      </div>
+      <div class="global-search-results" id="global-search-results">
+        <div class="search-results-grid" id="search-results-grid"></div>
       </div>
     </section>
 
@@ -486,51 +824,54 @@
       <div class="section-header">
         <div>
           <h2 id="parts-heading">کتاب کے تمام حصوں کی فہرست</h2>
-          <p>کسی بھی حصے کو کھولنے کے لیے اس پر کلک کریں؛ ہر حصے کے اندر اوپر اور نیچے «فہرست»، «پچھلا حصہ» اور «اگلا حصہ» کے بٹن موجود ہیں۔</p>
+          <p>کسی بھی حصے یا اس کے اندر موجود کسی بھی باب پر کلک کریں؛ ہر حصے کے اوپر اور نیچے «فہرست»، «پچھلا حصہ» اور «اگلا حصہ» کے بٹن موجود ہیں۔</p>
         </div>
       </div>
 
       <div class="parts-grid">
       <article class="part-card" data-part="1">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ اول · الجزء الأول</span>
-            <span class="part-pages-badge">صفحات ١ – ٣٨ (38 صفحات)</span>
+            <span class="part-medallion">١</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ اول · الجزء الأول</span>
+              <span class="part-pages-badge">صفحات ١ – ٣٨</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part1_p1_38.html">تيسير مصطلح الحديث — حصہ اول</a>
           </h2>
-          <p class="part-preview">غلاف الكتاب • صفحة العنوان المختصر • صفحة العنوان الرئيسية • (+16 مزید عنوانات)</p>
+          <p class="part-preview">غلاف الكتاب • صفحة العنوان المختصر • صفحة العنوان الرئيسية • (+16 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 38 صفحات</span>
-          <span class="meta-chip">📝 6,857 الفاظ</span>
+          <span class="meta-chip">⏱ 43 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 53 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (19 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (19 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">غلاف الكتاب</span><span class="ch-page">ص ١</span></li>
-            <li><span class="ch-title">صفحة العنوان المختصر</span><span class="ch-page">ص ٢</span></li>
-            <li><span class="ch-title">صفحة العنوان الرئيسية</span><span class="ch-page">ص ٣</span></li>
-            <li><span class="ch-title">بيانات الطبعة والنشر</span><span class="ch-page">ص ٤</span></li>
-            <li><span class="ch-title">مقدمة الطبعة السابعة</span><span class="ch-page">ص ٥</span></li>
-            <li><span class="ch-title">مقدمة المؤلف</span><span class="ch-page">ص ٦</span></li>
-            <li><span class="ch-title">المقدمة</span><span class="ch-page">ص ٩</span></li>
-            <li><span class="ch-title">نبذة تاريخية عن نشأة علم المصطلح والأطوار التي مر بها</span><span class="ch-page">ص ١١</span></li>
-            <li><span class="ch-title">أشهر المصنفات في علم المصطلح</span><span class="ch-page">ص ١٢</span></li>
-            <li><span class="ch-title">تعريفات أولية</span><span class="ch-page">ص ١٥</span></li>
-            <li><span class="ch-title">الباب الأول: الخبر</span><span class="ch-page">ص ١٩</span></li>
-            <li><span class="ch-title">الفصل الأول: تقسيم الخبر باعتبار وصوله إلينا</span><span class="ch-page">ص ٢١</span></li>
-            <li><span class="ch-title">المبحث الثاني: خبر الآحاد</span><span class="ch-page">ص ٢٣</span></li>
-            <li><span class="ch-title">المشهور</span><span class="ch-page">ص ٢٤</span></li>
-            <li><span class="ch-title">العزيز</span><span class="ch-page">ص ٢٦</span></li>
-            <li><span class="ch-title">الغريب</span><span class="ch-page">ص ٢٧</span></li>
-            <li><span class="ch-title">تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه</span><span class="ch-page">ص ٢٩</span></li>
-            <li><span class="ch-title">الفصل الثاني: الخبر المقبول</span><span class="ch-page">ص ٣٠</span></li>
-            <li><span class="ch-title">الصحيح</span><span class="ch-page">ص ٣١</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0001"><span class="ch-title">غلاف الكتاب</span><span class="ch-page">ص ١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0002"><span class="ch-title">صفحة العنوان المختصر</span><span class="ch-page">ص ٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0003"><span class="ch-title">صفحة العنوان الرئيسية</span><span class="ch-page">ص ٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0004"><span class="ch-title">بيانات الطبعة والنشر</span><span class="ch-page">ص ٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0005"><span class="ch-title">مقدمة الطبعة السابعة</span><span class="ch-page">ص ٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0006"><span class="ch-title">مقدمة المؤلف</span><span class="ch-page">ص ٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0009"><span class="ch-title">المقدمة</span><span class="ch-page">ص ٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0011"><span class="ch-title">نبذة تاريخية عن نشأة علم المصطلح والأطوار التي مر بها</span><span class="ch-page">ص ١١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0012"><span class="ch-title">أشهر المصنفات في علم المصطلح</span><span class="ch-page">ص ١٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0015"><span class="ch-title">تعريفات أولية</span><span class="ch-page">ص ١٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0019"><span class="ch-title">الباب الأول: الخبر</span><span class="ch-page">ص ١٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0021"><span class="ch-title">الفصل الأول: تقسيم الخبر باعتبار وصوله إلينا</span><span class="ch-page">ص ٢١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0023"><span class="ch-title">المبحث الثاني: خبر الآحاد</span><span class="ch-page">ص ٢٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0024"><span class="ch-title">المشهور</span><span class="ch-page">ص ٢٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0026"><span class="ch-title">العزيز</span><span class="ch-page">ص ٢٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0027"><span class="ch-title">الغريب</span><span class="ch-page">ص ٢٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0029"><span class="ch-title">تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه</span><span class="ch-page">ص ٢٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0030"><span class="ch-title">الفصل الثاني: الخبر المقبول</span><span class="ch-page">ص ٣٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part1_p1_38.html?page=page_0031"><span class="ch-title">الصحيح</span><span class="ch-page">ص ٣١</span></a></li>
           </ul>
         </details>
 
@@ -543,43 +884,46 @@
       </article>
 
       <article class="part-card" data-part="2">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ دوم · الجزء الثاني</span>
-            <span class="part-pages-badge">صفحات ٣٩ – ٧٠ (32 صفحات)</span>
+            <span class="part-medallion">٢</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ دوم · الجزء الثاني</span>
+              <span class="part-pages-badge">صفحات ٣٩ – ٧٠</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part2_p39_70.html">تيسير مصطلح الحديث — حصہ دوم</a>
           </h2>
-          <p class="part-preview">الحسن • الصحيح لغيره والحسن لغيره • خبر الآحاد المقبول المحتف بالقرائن • (+14 مزید عنوانات)</p>
+          <p class="part-preview">الحسن • الصحيح لغيره والحسن لغيره • خبر الآحاد المقبول المحتف بالقرائن • (+14 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 32 صفحات</span>
-          <span class="meta-chip">📝 7,498 الفاظ</span>
+          <span class="meta-chip">⏱ 47 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 56 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (17 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (17 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">الحسن</span><span class="ch-page">ص ٣٩</span></li>
-            <li><span class="ch-title">الصحيح لغيره والحسن لغيره</span><span class="ch-page">ص ٤٣</span></li>
-            <li><span class="ch-title">خبر الآحاد المقبول المحتف بالقرائن</span><span class="ch-page">ص ٤٤</span></li>
-            <li><span class="ch-title">المبحث الثاني: المحكم ومختلف الحديث</span><span class="ch-page">ص ٤٦</span></li>
-            <li><span class="ch-title">ناسخ الحديث ومنسوخه</span><span class="ch-page">ص ٤٨</span></li>
-            <li><span class="ch-title">الفصل الثالث: الخبر المردود</span><span class="ch-page">ص ٥٠</span></li>
-            <li><span class="ch-title">المبحث الأول: الضعيف</span><span class="ch-page">ص ٥١</span></li>
-            <li><span class="ch-title">المبحث الثاني: المردود بسبب سقط من الإسناد</span><span class="ch-page">ص ٥٤</span></li>
-            <li><span class="ch-title">المعلّق</span><span class="ch-page">ص ٥٥</span></li>
-            <li><span class="ch-title">المرسل</span><span class="ch-page">ص ٥٦</span></li>
-            <li><span class="ch-title">المعضل</span><span class="ch-page">ص ٥٩</span></li>
-            <li><span class="ch-title">المنقطع</span><span class="ch-page">ص ٦٠</span></li>
-            <li><span class="ch-title">المدلّس</span><span class="ch-page">ص ٦١</span></li>
-            <li><span class="ch-title">المرسل الخفي</span><span class="ch-page">ص ٦٦</span></li>
-            <li><span class="ch-title">المعنعن والمؤنن</span><span class="ch-page">ص ٦٧</span></li>
-            <li><span class="ch-title">المبحث الثالث: المردود بسبب طعن في الراوي</span><span class="ch-page">ص ٦٩</span></li>
-            <li><span class="ch-title">الموضوع</span><span class="ch-page">ص ٧٠</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0039"><span class="ch-title">الحسن</span><span class="ch-page">ص ٣٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0043"><span class="ch-title">الصحيح لغيره والحسن لغيره</span><span class="ch-page">ص ٤٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0044"><span class="ch-title">خبر الآحاد المقبول المحتف بالقرائن</span><span class="ch-page">ص ٤٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0046"><span class="ch-title">المبحث الثاني: المحكم ومختلف الحديث</span><span class="ch-page">ص ٤٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0048"><span class="ch-title">ناسخ الحديث ومنسوخه</span><span class="ch-page">ص ٤٨</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0050"><span class="ch-title">الفصل الثالث: الخبر المردود</span><span class="ch-page">ص ٥٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0051"><span class="ch-title">المبحث الأول: الضعيف</span><span class="ch-page">ص ٥١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0054"><span class="ch-title">المبحث الثاني: المردود بسبب سقط من الإسناد</span><span class="ch-page">ص ٥٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0055"><span class="ch-title">المعلّق</span><span class="ch-page">ص ٥٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0056"><span class="ch-title">المرسل</span><span class="ch-page">ص ٥٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0059"><span class="ch-title">المعضل</span><span class="ch-page">ص ٥٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0060"><span class="ch-title">المنقطع</span><span class="ch-page">ص ٦٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0061"><span class="ch-title">المدلّس</span><span class="ch-page">ص ٦١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0066"><span class="ch-title">المرسل الخفي</span><span class="ch-page">ص ٦٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0067"><span class="ch-title">المعنعن والمؤنن</span><span class="ch-page">ص ٦٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0069"><span class="ch-title">المبحث الثالث: المردود بسبب طعن في الراوي</span><span class="ch-page">ص ٦٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part2_p39_70.html?page=page_0070"><span class="ch-title">الموضوع</span><span class="ch-page">ص ٧٠</span></a></li>
           </ul>
         </details>
 
@@ -592,48 +936,51 @@
       </article>
 
       <article class="part-card" data-part="3">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ سوم · الجزء الثالث</span>
-            <span class="part-pages-badge">صفحات ٧١ – ١٠٠ (30 صفحات)</span>
+            <span class="part-medallion">٣</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ سوم · الجزء الثالث</span>
+              <span class="part-pages-badge">صفحات ٧١ – ١٠٠</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part3_p71_100.html">تيسير مصطلح الحديث — حصہ سوم</a>
           </h2>
-          <p class="part-preview">المَتْرُوك • المُنْكَر • المُنْكَر / المَعْروف • (+19 مزید عنوانات)</p>
+          <p class="part-preview">المَتْرُوك • المُنْكَر • المُنْكَر / المَعْروف • (+19 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 30 صفحات</span>
-          <span class="meta-chip">📝 7,291 الفاظ</span>
+          <span class="meta-chip">⏱ 46 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 58 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (22 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (22 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">المَتْرُوك</span><span class="ch-page">ص ٧٣</span></li>
-            <li><span class="ch-title">المُنْكَر</span><span class="ch-page">ص ٧٤</span></li>
-            <li><span class="ch-title">المُنْكَر / المَعْروف</span><span class="ch-page">ص ٧٥</span></li>
-            <li><span class="ch-title">المَعْروف / المُعَلَّل</span><span class="ch-page">ص ٧٦</span></li>
-            <li><span class="ch-title">المُعَلَّل</span><span class="ch-page">ص ٧٧</span></li>
-            <li><span class="ch-title">المخالَفة للثقات / المُدْرَج</span><span class="ch-page">ص ٧٩</span></li>
-            <li><span class="ch-title">المُدْرَج</span><span class="ch-page">ص ٨٠</span></li>
-            <li><span class="ch-title">المَقلوب</span><span class="ch-page">ص ٨٢</span></li>
-            <li><span class="ch-title">المَزِيد في مُتَّصِل الأسانيد</span><span class="ch-page">ص ٨٤</span></li>
-            <li><span class="ch-title">المَزِيد في مُتَّصِل الأسانيد / المُضْطَرِب</span><span class="ch-page">ص ٨٥</span></li>
-            <li><span class="ch-title">المُضْطَرِب</span><span class="ch-page">ص ٨٦</span></li>
-            <li><span class="ch-title">المُضْطَرِب / المُصَحَّف</span><span class="ch-page">ص ٨٧</span></li>
-            <li><span class="ch-title">المُصَحَّف</span><span class="ch-page">ص ٨٨</span></li>
-            <li><span class="ch-title">الشَّاذ والمحفوظ</span><span class="ch-page">ص ٩٠</span></li>
-            <li><span class="ch-title">الشَّاذ والمحفوظ / الجهالة بالرَّاوى</span><span class="ch-page">ص ٩١</span></li>
-            <li><span class="ch-title">الجهالة بالرَّاوى</span><span class="ch-page">ص ٩٢</span></li>
-            <li><span class="ch-title">الجهالة بالرَّاوى / البِدْعَة</span><span class="ch-page">ص ٩٤</span></li>
-            <li><span class="ch-title">البِدْعَة / سوء الحفظ</span><span class="ch-page">ص ٩٥</span></li>
-            <li><span class="ch-title">الفصل الرابع: الخبر المُشْتَرَك بين المقبول والمردود — الحديث القُدْسىّ</span><span class="ch-page">ص ٩٦</span></li>
-            <li><span class="ch-title">الحديث القُدْسىّ / المَرْفوعُ</span><span class="ch-page">ص ٩٧</span></li>
-            <li><span class="ch-title">المَرْفوعُ / المَوْقوف</span><span class="ch-page">ص ٩٨</span></li>
-            <li><span class="ch-title">المَوْقوف</span><span class="ch-page">ص ٩٩</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0073"><span class="ch-title">المَتْرُوك</span><span class="ch-page">ص ٧٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0074"><span class="ch-title">المُنْكَر</span><span class="ch-page">ص ٧٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0075"><span class="ch-title">المُنْكَر / المَعْروف</span><span class="ch-page">ص ٧٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0076"><span class="ch-title">المَعْروف / المُعَلَّل</span><span class="ch-page">ص ٧٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0077"><span class="ch-title">المُعَلَّل</span><span class="ch-page">ص ٧٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0079"><span class="ch-title">المخالَفة للثقات / المُدْرَج</span><span class="ch-page">ص ٧٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0080"><span class="ch-title">المُدْرَج</span><span class="ch-page">ص ٨٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0082"><span class="ch-title">المَقلوب</span><span class="ch-page">ص ٨٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0084"><span class="ch-title">المَزِيد في مُتَّصِل الأسانيد</span><span class="ch-page">ص ٨٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0085"><span class="ch-title">المَزِيد في مُتَّصِل الأسانيد / المُضْطَرِب</span><span class="ch-page">ص ٨٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0086"><span class="ch-title">المُضْطَرِب</span><span class="ch-page">ص ٨٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0087"><span class="ch-title">المُضْطَرِب / المُصَحَّف</span><span class="ch-page">ص ٨٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0088"><span class="ch-title">المُصَحَّف</span><span class="ch-page">ص ٨٨</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0090"><span class="ch-title">الشَّاذ والمحفوظ</span><span class="ch-page">ص ٩٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0091"><span class="ch-title">الشَّاذ والمحفوظ / الجهالة بالرَّاوى</span><span class="ch-page">ص ٩١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0092"><span class="ch-title">الجهالة بالرَّاوى</span><span class="ch-page">ص ٩٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0094"><span class="ch-title">الجهالة بالرَّاوى / البِدْعَة</span><span class="ch-page">ص ٩٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0095"><span class="ch-title">البِدْعَة / سوء الحفظ</span><span class="ch-page">ص ٩٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0096"><span class="ch-title">الفصل الرابع: الخبر المُشْتَرَك بين المقبول والمردود — الحديث القُدْسىّ</span><span class="ch-page">ص ٩٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0097"><span class="ch-title">الحديث القُدْسىّ / المَرْفوعُ</span><span class="ch-page">ص ٩٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0098"><span class="ch-title">المَرْفوعُ / المَوْقوف</span><span class="ch-page">ص ٩٨</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part3_p71_100.html?page=page_0099"><span class="ch-title">المَوْقوف</span><span class="ch-page">ص ٩٩</span></a></li>
           </ul>
         </details>
 
@@ -646,42 +993,45 @@
       </article>
 
       <article class="part-card" data-part="4">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ چہارم · الجزء الرابع</span>
-            <span class="part-pages-badge">صفحات ١٠١ – ١٣٠ (30 صفحات)</span>
+            <span class="part-medallion">٤</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ چہارم · الجزء الرابع</span>
+              <span class="part-pages-badge">صفحات ١٠١ – ١٣٠</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part4_p101_130.html">تيسير مصطلح الحديث — حصہ چہارم</a>
           </h2>
-          <p class="part-preview">المَقْطوعُ • المَقْطوعُ / المبحث الثانى: المُسْنَد • المُتَّصِل / زيادَات الثِّقات • (+13 مزید عنوانات)</p>
+          <p class="part-preview">المَقْطوعُ • المَقْطوعُ / المبحث الثانى: المُسْنَد • المُتَّصِل / زيادَات الثِّقات • (+13 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 30 صفحات</span>
-          <span class="meta-chip">📝 5,941 الفاظ</span>
+          <span class="meta-chip">⏱ 37 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 48 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (16 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (16 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">المَقْطوعُ</span><span class="ch-page">ص ١٠١</span></li>
-            <li><span class="ch-title">المَقْطوعُ / المبحث الثانى: المُسْنَد</span><span class="ch-page">ص ١٠٢</span></li>
-            <li><span class="ch-title">المُتَّصِل / زيادَات الثِّقات</span><span class="ch-page">ص ١٠٣</span></li>
-            <li><span class="ch-title">زيادَات الثِّقات</span><span class="ch-page">ص ١٠٤</span></li>
-            <li><span class="ch-title">زيادَات الثِّقات / الاعْتِبار والمُتَابِع والشاهِد</span><span class="ch-page">ص ١٠٦</span></li>
-            <li><span class="ch-title">الاعتبار والمتابع والشاهد</span><span class="ch-page">ص ١٠٧</span></li>
-            <li><span class="ch-title">الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل</span><span class="ch-page">ص ١٠٩</span></li>
-            <li><span class="ch-title">المبحث الأول: في الراوي وشروط قبوله</span><span class="ch-page">ص ١١١</span></li>
-            <li><span class="ch-title">المبحث الثاني: فكرة عامة عن كتب الجرح والتعديل</span><span class="ch-page">ص ١١٥</span></li>
-            <li><span class="ch-title">المبحث الثالث: مراتب الجرح والتعديل</span><span class="ch-page">ص ١١٦</span></li>
-            <li><span class="ch-title">الباب الثالث: الرواية وآدابها وكيفية ضبطها</span><span class="ch-page">ص ١١٩</span></li>
-            <li><span class="ch-title">الفصل الأول: كيفية ضبط الرواية وطرق تحملها</span><span class="ch-page">ص ١٢١</span></li>
-            <li><span class="ch-title">المبحث الأول: كيفية سماع الحديث وتحمله وصفة ضبطه</span><span class="ch-page">ص ١٢٢</span></li>
-            <li><span class="ch-title">المبحث الثاني: طرق التحمل وصيغ الأداء</span><span class="ch-page">ص ١٢٣</span></li>
-            <li><span class="ch-title">طرق التحمل وصيغ الأداء</span><span class="ch-page">ص ١٢٥</span></li>
-            <li><span class="ch-title">كتابة الحديث وضبطه والتصنيف فيه</span><span class="ch-page">ص ١٢٩</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0101"><span class="ch-title">المَقْطوعُ</span><span class="ch-page">ص ١٠١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0102"><span class="ch-title">المَقْطوعُ / المبحث الثانى: المُسْنَد</span><span class="ch-page">ص ١٠٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0103"><span class="ch-title">المُتَّصِل / زيادَات الثِّقات</span><span class="ch-page">ص ١٠٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0104"><span class="ch-title">زيادَات الثِّقات</span><span class="ch-page">ص ١٠٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0106"><span class="ch-title">زيادَات الثِّقات / الاعْتِبار والمُتَابِع والشاهِد</span><span class="ch-page">ص ١٠٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0107"><span class="ch-title">الاعتبار والمتابع والشاهد</span><span class="ch-page">ص ١٠٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0109"><span class="ch-title">الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل</span><span class="ch-page">ص ١٠٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0111"><span class="ch-title">المبحث الأول: في الراوي وشروط قبوله</span><span class="ch-page">ص ١١١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0115"><span class="ch-title">المبحث الثاني: فكرة عامة عن كتب الجرح والتعديل</span><span class="ch-page">ص ١١٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0116"><span class="ch-title">المبحث الثالث: مراتب الجرح والتعديل</span><span class="ch-page">ص ١١٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0119"><span class="ch-title">الباب الثالث: الرواية وآدابها وكيفية ضبطها</span><span class="ch-page">ص ١١٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0121"><span class="ch-title">الفصل الأول: كيفية ضبط الرواية وطرق تحملها</span><span class="ch-page">ص ١٢١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0122"><span class="ch-title">المبحث الأول: كيفية سماع الحديث وتحمله وصفة ضبطه</span><span class="ch-page">ص ١٢٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0123"><span class="ch-title">المبحث الثاني: طرق التحمل وصيغ الأداء</span><span class="ch-page">ص ١٢٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0125"><span class="ch-title">طرق التحمل وصيغ الأداء</span><span class="ch-page">ص ١٢٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part4_p101_130.html?page=page_0129"><span class="ch-title">كتابة الحديث وضبطه والتصنيف فيه</span><span class="ch-page">ص ١٢٩</span></a></li>
           </ul>
         </details>
 
@@ -694,36 +1044,39 @@
       </article>
 
       <article class="part-card" data-part="5">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ پنجم · الجزء الخامس</span>
-            <span class="part-pages-badge">صفحات ١٣١ – ١٥٨ (28 صفحات)</span>
+            <span class="part-medallion">٥</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ پنجم · الجزء الخامس</span>
+              <span class="part-pages-badge">صفحات ١٣١ – ١٥٨</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part5_p131_158.html">تيسير مصطلح الحديث — حصہ پنجم</a>
           </h2>
-          <p class="part-preview">صفة رواية الحديث • غريب الحديث • آداب المحدث • (+7 مزید عنوانات)</p>
+          <p class="part-preview">صفة رواية الحديث • غريب الحديث • آداب المحدث • (+7 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 28 صفحات</span>
-          <span class="meta-chip">📝 6,448 الفاظ</span>
+          <span class="meta-chip">⏱ 40 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 52 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (10 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (10 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">صفة رواية الحديث</span><span class="ch-page">ص ١٣٣</span></li>
-            <li><span class="ch-title">غريب الحديث</span><span class="ch-page">ص ١٣٥</span></li>
-            <li><span class="ch-title">آداب المحدث</span><span class="ch-page">ص ١٣٦</span></li>
-            <li><span class="ch-title">آداب طالب الحديث</span><span class="ch-page">ص ١٣٧</span></li>
-            <li><span class="ch-title">الباب الرابع: الإسناد وما يتعلق به</span><span class="ch-page">ص ١٣٩</span></li>
-            <li><span class="ch-title">الفصل الأول: لطائف الإسناد</span><span class="ch-page">ص ١٤١</span></li>
-            <li><span class="ch-title">الفصل الثاني: معرفة الرواة</span><span class="ch-page">ص ١٥٢</span></li>
-            <li><span class="ch-title">معرفة التابعين</span><span class="ch-page">ص ١٥٦</span></li>
-            <li><span class="ch-title">معرفة الإخوة والأخوات</span><span class="ch-page">ص ١٥٧</span></li>
-            <li><span class="ch-title">المتفق والمفترق</span><span class="ch-page">ص ١٥٨</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0133"><span class="ch-title">صفة رواية الحديث</span><span class="ch-page">ص ١٣٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0135"><span class="ch-title">غريب الحديث</span><span class="ch-page">ص ١٣٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0136"><span class="ch-title">آداب المحدث</span><span class="ch-page">ص ١٣٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0137"><span class="ch-title">آداب طالب الحديث</span><span class="ch-page">ص ١٣٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0139"><span class="ch-title">الباب الرابع: الإسناد وما يتعلق به</span><span class="ch-page">ص ١٣٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0141"><span class="ch-title">الفصل الأول: لطائف الإسناد</span><span class="ch-page">ص ١٤١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0152"><span class="ch-title">الفصل الثاني: معرفة الرواة</span><span class="ch-page">ص ١٥٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0156"><span class="ch-title">معرفة التابعين</span><span class="ch-page">ص ١٥٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0157"><span class="ch-title">معرفة الإخوة والأخوات</span><span class="ch-page">ص ١٥٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part5_p131_158.html?page=page_0158"><span class="ch-title">المتفق والمفترق</span><span class="ch-page">ص ١٥٨</span></a></li>
           </ul>
         </details>
 
@@ -736,43 +1089,46 @@
       </article>
 
       <article class="part-card" data-part="6">
-        <div class="part-card-header">
+        <div class="part-card-top">
           <div class="part-badge-row">
-            <span class="part-number-badge">حصہ ششم · الجزء السادس</span>
-            <span class="part-pages-badge">صفحات ١٥٩ – ١٨٣ (25 صفحات)</span>
+            <span class="part-medallion">٦</span>
+            <div class="part-badge-labels">
+              <span class="part-number-badge">حصہ ششم · الجزء السادس</span>
+              <span class="part-pages-badge">صفحات ١٥٩ – ١٨٣</span>
+            </div>
           </div>
           <h2 class="part-title">
             <a href="taysir_al_mustalah_part6_p159_183.html">تيسير مصطلح الحديث — حصہ ششم</a>
           </h2>
-          <p class="part-preview">المؤتلف والمختلف • المتشابه • المهمل • (+14 مزید عنوانات)</p>
+          <p class="part-preview">المؤتلف والمختلف • المتشابه • المهمل • (+14 مزید ابواب)</p>
         </div>
 
         <div class="part-meta-row">
           <span class="meta-chip">📄 25 صفحات</span>
-          <span class="meta-chip">📝 5,582 الفاظ</span>
+          <span class="meta-chip">⏱ 35 منٹ مطالعہ</span>
           <span class="meta-chip">🎧 51 منٹ آڈیو</span>
         </div>
 
         <details class="part-chapters-details">
-          <summary>مضامین کی تفصیل (17 عنوانات)</summary>
+          <summary>فہرستِ ابواب و مضامین (17 عنوانات) — براہِ راست جائیں</summary>
           <ul class="part-chapters-list">
-            <li><span class="ch-title">المؤتلف والمختلف</span><span class="ch-page">ص ١٥٩</span></li>
-            <li><span class="ch-title">المتشابه</span><span class="ch-page">ص ١٦٠</span></li>
-            <li><span class="ch-title">المهمل</span><span class="ch-page">ص ١٦١</span></li>
-            <li><span class="ch-title">معرفة المبهمات</span><span class="ch-page">ص ١٦٢</span></li>
-            <li><span class="ch-title">معرفة الوحدان</span><span class="ch-page">ص ١٦٤</span></li>
-            <li><span class="ch-title">معرفة المفردات من الأسماء والكنى والألقاب</span><span class="ch-page">ص ١٦٥</span></li>
-            <li><span class="ch-title">معرفة أسماء من اشتهروا بكناهم</span><span class="ch-page">ص ١٦٦</span></li>
-            <li><span class="ch-title">معرفة الألقاب</span><span class="ch-page">ص ١٦٨</span></li>
-            <li><span class="ch-title">معرفة المنسوبين إلى غير آبائهم</span><span class="ch-page">ص ١٦٩</span></li>
-            <li><span class="ch-title">معرفة النسب التي على خلاف ظاهرها</span><span class="ch-page">ص ١٧٠</span></li>
-            <li><span class="ch-title">معرفة تواريخ الرواة</span><span class="ch-page">ص ١٧١</span></li>
-            <li><span class="ch-title">معرفة من اختلط من الثقات</span><span class="ch-page">ص ١٧٢</span></li>
-            <li><span class="ch-title">معرفة طبقات العلماء والرواة</span><span class="ch-page">ص ١٧٣</span></li>
-            <li><span class="ch-title">معرفة الموالى من الرواة والعلماء</span><span class="ch-page">ص ١٧٤</span></li>
-            <li><span class="ch-title">معرفة أوطان الرواة وبلدانهم</span><span class="ch-page">ص ١٧٥</span></li>
-            <li><span class="ch-title">المصادر والمراجع</span><span class="ch-page">ص ١٧٧</span></li>
-            <li><span class="ch-title">فهرس الموضوعات</span><span class="ch-page">ص ١٧٩</span></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0159"><span class="ch-title">المؤتلف والمختلف</span><span class="ch-page">ص ١٥٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0160"><span class="ch-title">المتشابه</span><span class="ch-page">ص ١٦٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0161"><span class="ch-title">المهمل</span><span class="ch-page">ص ١٦١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0162"><span class="ch-title">معرفة المبهمات</span><span class="ch-page">ص ١٦٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0164"><span class="ch-title">معرفة الوحدان</span><span class="ch-page">ص ١٦٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0165"><span class="ch-title">معرفة المفردات من الأسماء والكنى والألقاب</span><span class="ch-page">ص ١٦٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0166"><span class="ch-title">معرفة أسماء من اشتهروا بكناهم</span><span class="ch-page">ص ١٦٦</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0168"><span class="ch-title">معرفة الألقاب</span><span class="ch-page">ص ١٦٨</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0169"><span class="ch-title">معرفة المنسوبين إلى غير آبائهم</span><span class="ch-page">ص ١٦٩</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0170"><span class="ch-title">معرفة النسب التي على خلاف ظاهرها</span><span class="ch-page">ص ١٧٠</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0171"><span class="ch-title">معرفة تواريخ الرواة</span><span class="ch-page">ص ١٧١</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0172"><span class="ch-title">معرفة من اختلط من الثقات</span><span class="ch-page">ص ١٧٢</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0173"><span class="ch-title">معرفة طبقات العلماء والرواة</span><span class="ch-page">ص ١٧٣</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0174"><span class="ch-title">معرفة الموالى من الرواة والعلماء</span><span class="ch-page">ص ١٧٤</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0175"><span class="ch-title">معرفة أوطان الرواة وبلدانهم</span><span class="ch-page">ص ١٧٥</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0177"><span class="ch-title">المصادر والمراجع</span><span class="ch-page">ص ١٧٧</span></a></li>
+            <li><a class="ch-link" href="taysir_al_mustalah_part6_p159_183.html?page=page_0179"><span class="ch-title">فهرس الموضوعات</span><span class="ch-page">ص ١٧٩</span></a></li>
           </ul>
         </details>
 
@@ -787,14 +1143,32 @@
     </section>
 
     <footer class="footer-note">
-      تيسير مصطلح الحديث — ڈاکٹر محمود الطحان · تمام 6 حصے (183 صفحات) منسلک ہیں
+      تيسير مصطلح الحديث — الدكتور محمود الطحان · تمام 6 حصے (183 صفحات) باہم منسلک ہیں
     </footer>
   </main>
 
+  <script id="book-chapters-index" type="application/json">[{"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "غلاف الكتاب", "printedPage": "١", "pageId": "page_0001"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "صفحة العنوان المختصر", "printedPage": "٢", "pageId": "page_0002"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "صفحة العنوان الرئيسية", "printedPage": "٣", "pageId": "page_0003"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "بيانات الطبعة والنشر", "printedPage": "٤", "pageId": "page_0004"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "مقدمة الطبعة السابعة", "printedPage": "٥", "pageId": "page_0005"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "مقدمة المؤلف", "printedPage": "٦", "pageId": "page_0006"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المقدمة", "printedPage": "٩", "pageId": "page_0009"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "نبذة تاريخية عن نشأة علم المصطلح والأطوار التي مر بها", "printedPage": "١١", "pageId": "page_0011"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "أشهر المصنفات في علم المصطلح", "printedPage": "١٢", "pageId": "page_0012"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "تعريفات أولية", "printedPage": "١٥", "pageId": "page_0015"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الباب الأول: الخبر", "printedPage": "١٩", "pageId": "page_0019"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الفصل الأول: تقسيم الخبر باعتبار وصوله إلينا", "printedPage": "٢١", "pageId": "page_0021"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المبحث الثاني: خبر الآحاد", "printedPage": "٢٣", "pageId": "page_0023"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "المشهور", "printedPage": "٢٤", "pageId": "page_0024"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "العزيز", "printedPage": "٢٦", "pageId": "page_0026"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الغريب", "printedPage": "٢٧", "pageId": "page_0027"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه", "printedPage": "٢٩", "pageId": "page_0029"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الفصل الثاني: الخبر المقبول", "printedPage": "٣٠", "pageId": "page_0030"}, {"partNum": 1, "partLabel": "حصہ اول", "filename": "taysir_al_mustalah_part1_p1_38.html", "title": "الصحيح", "printedPage": "٣١", "pageId": "page_0031"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الحسن", "printedPage": "٣٩", "pageId": "page_0039"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الصحيح لغيره والحسن لغيره", "printedPage": "٤٣", "pageId": "page_0043"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "خبر الآحاد المقبول المحتف بالقرائن", "printedPage": "٤٤", "pageId": "page_0044"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثاني: المحكم ومختلف الحديث", "printedPage": "٤٦", "pageId": "page_0046"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "ناسخ الحديث ومنسوخه", "printedPage": "٤٨", "pageId": "page_0048"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الفصل الثالث: الخبر المردود", "printedPage": "٥٠", "pageId": "page_0050"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الأول: الضعيف", "printedPage": "٥١", "pageId": "page_0051"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثاني: المردود بسبب سقط من الإسناد", "printedPage": "٥٤", "pageId": "page_0054"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعلّق", "printedPage": "٥٥", "pageId": "page_0055"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المرسل", "printedPage": "٥٦", "pageId": "page_0056"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعضل", "printedPage": "٥٩", "pageId": "page_0059"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المنقطع", "printedPage": "٦٠", "pageId": "page_0060"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المدلّس", "printedPage": "٦١", "pageId": "page_0061"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المرسل الخفي", "printedPage": "٦٦", "pageId": "page_0066"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المعنعن والمؤنن", "printedPage": "٦٧", "pageId": "page_0067"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "المبحث الثالث: المردود بسبب طعن في الراوي", "printedPage": "٦٩", "pageId": "page_0069"}, {"partNum": 2, "partLabel": "حصہ دوم", "filename": "taysir_al_mustalah_part2_p39_70.html", "title": "الموضوع", "printedPage": "٧٠", "pageId": "page_0070"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَتْرُوك", "printedPage": "٧٣", "pageId": "page_0073"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُنْكَر", "printedPage": "٧٤", "pageId": "page_0074"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُنْكَر / المَعْروف", "printedPage": "٧٥", "pageId": "page_0075"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَعْروف / المُعَلَّل", "printedPage": "٧٦", "pageId": "page_0076"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُعَلَّل", "printedPage": "٧٧", "pageId": "page_0077"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المخالَفة للثقات / المُدْرَج", "printedPage": "٧٩", "pageId": "page_0079"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُدْرَج", "printedPage": "٨٠", "pageId": "page_0080"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَقلوب", "printedPage": "٨٢", "pageId": "page_0082"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَزِيد في مُتَّصِل الأسانيد", "printedPage": "٨٤", "pageId": "page_0084"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَزِيد في مُتَّصِل الأسانيد / المُضْطَرِب", "printedPage": "٨٥", "pageId": "page_0085"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُضْطَرِب", "printedPage": "٨٦", "pageId": "page_0086"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُضْطَرِب / المُصَحَّف", "printedPage": "٨٧", "pageId": "page_0087"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المُصَحَّف", "printedPage": "٨٨", "pageId": "page_0088"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الشَّاذ والمحفوظ", "printedPage": "٩٠", "pageId": "page_0090"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الشَّاذ والمحفوظ / الجهالة بالرَّاوى", "printedPage": "٩١", "pageId": "page_0091"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الجهالة بالرَّاوى", "printedPage": "٩٢", "pageId": "page_0092"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الجهالة بالرَّاوى / البِدْعَة", "printedPage": "٩٤", "pageId": "page_0094"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "البِدْعَة / سوء الحفظ", "printedPage": "٩٥", "pageId": "page_0095"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الفصل الرابع: الخبر المُشْتَرَك بين المقبول والمردود — الحديث القُدْسىّ", "printedPage": "٩٦", "pageId": "page_0096"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "الحديث القُدْسىّ / المَرْفوعُ", "printedPage": "٩٧", "pageId": "page_0097"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَرْفوعُ / المَوْقوف", "printedPage": "٩٨", "pageId": "page_0098"}, {"partNum": 3, "partLabel": "حصہ سوم", "filename": "taysir_al_mustalah_part3_p71_100.html", "title": "المَوْقوف", "printedPage": "٩٩", "pageId": "page_0099"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المَقْطوعُ", "printedPage": "١٠١", "pageId": "page_0101"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المَقْطوعُ / المبحث الثانى: المُسْنَد", "printedPage": "١٠٢", "pageId": "page_0102"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المُتَّصِل / زيادَات الثِّقات", "printedPage": "١٠٣", "pageId": "page_0103"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "زيادَات الثِّقات", "printedPage": "١٠٤", "pageId": "page_0104"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "زيادَات الثِّقات / الاعْتِبار والمُتَابِع والشاهِد", "printedPage": "١٠٦", "pageId": "page_0106"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الاعتبار والمتابع والشاهد", "printedPage": "١٠٧", "pageId": "page_0107"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل", "printedPage": "١٠٩", "pageId": "page_0109"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الأول: في الراوي وشروط قبوله", "printedPage": "١١١", "pageId": "page_0111"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثاني: فكرة عامة عن كتب الجرح والتعديل", "printedPage": "١١٥", "pageId": "page_0115"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثالث: مراتب الجرح والتعديل", "printedPage": "١١٦", "pageId": "page_0116"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الباب الثالث: الرواية وآدابها وكيفية ضبطها", "printedPage": "١١٩", "pageId": "page_0119"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "الفصل الأول: كيفية ضبط الرواية وطرق تحملها", "printedPage": "١٢١", "pageId": "page_0121"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الأول: كيفية سماع الحديث وتحمله وصفة ضبطه", "printedPage": "١٢٢", "pageId": "page_0122"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "المبحث الثاني: طرق التحمل وصيغ الأداء", "printedPage": "١٢٣", "pageId": "page_0123"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "طرق التحمل وصيغ الأداء", "printedPage": "١٢٥", "pageId": "page_0125"}, {"partNum": 4, "partLabel": "حصہ چہارم", "filename": "taysir_al_mustalah_part4_p101_130.html", "title": "كتابة الحديث وضبطه والتصنيف فيه", "printedPage": "١٢٩", "pageId": "page_0129"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "صفة رواية الحديث", "printedPage": "١٣٣", "pageId": "page_0133"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "غريب الحديث", "printedPage": "١٣٥", "pageId": "page_0135"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "آداب المحدث", "printedPage": "١٣٦", "pageId": "page_0136"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "آداب طالب الحديث", "printedPage": "١٣٧", "pageId": "page_0137"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الباب الرابع: الإسناد وما يتعلق به", "printedPage": "١٣٩", "pageId": "page_0139"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الفصل الأول: لطائف الإسناد", "printedPage": "١٤١", "pageId": "page_0141"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "الفصل الثاني: معرفة الرواة", "printedPage": "١٥٢", "pageId": "page_0152"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "معرفة التابعين", "printedPage": "١٥٦", "pageId": "page_0156"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "معرفة الإخوة والأخوات", "printedPage": "١٥٧", "pageId": "page_0157"}, {"partNum": 5, "partLabel": "حصہ پنجم", "filename": "taysir_al_mustalah_part5_p131_158.html", "title": "المتفق والمفترق", "printedPage": "١٥٨", "pageId": "page_0158"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المؤتلف والمختلف", "printedPage": "١٥٩", "pageId": "page_0159"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المتشابه", "printedPage": "١٦٠", "pageId": "page_0160"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المهمل", "printedPage": "١٦١", "pageId": "page_0161"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المبهمات", "printedPage": "١٦٢", "pageId": "page_0162"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الوحدان", "printedPage": "١٦٤", "pageId": "page_0164"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المفردات من الأسماء والكنى والألقاب", "printedPage": "١٦٥", "pageId": "page_0165"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة أسماء من اشتهروا بكناهم", "printedPage": "١٦٦", "pageId": "page_0166"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الألقاب", "printedPage": "١٦٨", "pageId": "page_0168"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة المنسوبين إلى غير آبائهم", "printedPage": "١٦٩", "pageId": "page_0169"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة النسب التي على خلاف ظاهرها", "printedPage": "١٧٠", "pageId": "page_0170"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة تواريخ الرواة", "printedPage": "١٧١", "pageId": "page_0171"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة من اختلط من الثقات", "printedPage": "١٧٢", "pageId": "page_0172"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة طبقات العلماء والرواة", "printedPage": "١٧٣", "pageId": "page_0173"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة الموالى من الرواة والعلماء", "printedPage": "١٧٤", "pageId": "page_0174"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "معرفة أوطان الرواة وبلدانهم", "printedPage": "١٧٥", "pageId": "page_0175"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "المصادر والمراجع", "printedPage": "١٧٧", "pageId": "page_0177"}, {"partNum": 6, "partLabel": "حصہ ششم", "filename": "taysir_al_mustalah_part6_p159_183.html", "title": "فهرس الموضوعات", "printedPage": "١٧٩", "pageId": "page_0179"}]</script>
   <script>
     (function () {
       const bookKey = "iiab_state_تيسير مصطلح الحديث";
       const buttons = document.querySelectorAll("[data-theme-choice]");
+      const chaptersIndex = JSON.parse(document.getElementById("book-chapters-index").textContent || "[]");
+
+      function normalizeSearch(str) {
+        return (str || "")
+          .normalize("NFKC")
+          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+          .replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627")
+          .replace(/[\u0629\u06C1\u06C2\u06C3\u06BE]/g, "\u0647")
+          .replace(/[\u0649\u064A\u06CC\u06D2\u06D3]/g, "\u064A")
+          .replace(/\u06A9/g, "\u0643")
+          .replace(/\u0624/g, "\u0648")
+          .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
 
       function applyTheme(theme) {
         const valid = ["light", "sepia", "dark"].includes(theme) ? theme : "light";
@@ -804,10 +1178,22 @@
         });
       }
 
-      function loadTheme() {
+      function loadState() {
         try {
           const saved = JSON.parse(localStorage.getItem(bookKey) || "{}");
           applyTheme(saved.theme || "light");
+          if (saved.lastRead && saved.lastRead.file) {
+            const banner = document.getElementById("resume-banner");
+            const titleEl = document.getElementById("resume-title");
+            const metaEl = document.getElementById("resume-meta");
+            const linkEl = document.getElementById("resume-link");
+            titleEl.textContent = saved.lastRead.chapterTitle || "تيسير مصطلح الحديث";
+            const partInfo = saved.lastRead.partLabel ? saved.lastRead.partLabel + " · " : "";
+            const pageInfo = saved.lastRead.printedPage ? "صفحہ " + saved.lastRead.printedPage : "";
+            metaEl.textContent = partInfo + pageInfo;
+            linkEl.href = saved.lastRead.file + (saved.lastRead.pageId ? "?page=" + saved.lastRead.pageId : "");
+            banner.classList.add("visible");
+          }
         } catch (_) {
           applyTheme("light");
         }
@@ -829,7 +1215,48 @@
         });
       });
 
-      loadTheme();
+      const searchInput = document.getElementById("global-search-input");
+      const resultsWrap = document.getElementById("global-search-results");
+      const resultsGrid = document.getElementById("search-results-grid");
+      const clearBtn = document.getElementById("btn-clear-global-search");
+
+      function runGlobalSearch(q) {
+        const norm = normalizeSearch(q);
+        resultsGrid.innerHTML = "";
+        if (!norm) {
+          resultsWrap.classList.remove("open");
+          return;
+        }
+        const hits = chaptersIndex.filter((item) => normalizeSearch(item.title).includes(norm));
+        resultsWrap.classList.add("open");
+        if (!hits.length) {
+          resultsGrid.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;">کوئی باب نہیں ملا۔</div>';
+          return;
+        }
+        hits.forEach((item) => {
+          const a = document.createElement("a");
+          a.className = "search-hit";
+          a.href = `${item.filename}?page=${item.pageId}`;
+          const t = document.createElement("span");
+          t.className = "search-hit-title";
+          t.textContent = item.title;
+          const m = document.createElement("span");
+          m.className = "search-hit-meta";
+          m.textContent = `${item.partLabel} · ص ${item.printedPage}`;
+          a.appendChild(t);
+          a.appendChild(m);
+          resultsGrid.appendChild(a);
+        });
+      }
+
+      searchInput.addEventListener("input", (e) => runGlobalSearch(e.target.value));
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        runGlobalSearch("");
+        searchInput.focus();
+      });
+
+      loadState();
     })();
   </script>
 </body>
